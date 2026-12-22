@@ -1,0 +1,42 @@
+[
+  {
+    "name": "群内设备告警评审",
+    "rounds": [
+      "rr",
+      "rr"
+    ],
+    "expected": "manual",
+    "failedSummary": true,
+    "summaryMs": 90034,
+    "totalMs": 181297,
+    "stepMs": [
+      16502,
+      13577,
+      34492,
+      18859,
+      19828,
+      20716,
+      90034
+    ]
+  },
+  {
+    "name": "本机反馈复核评审",
+    "rounds": [
+      "pr",
+      "pr"
+    ],
+    "expected": "manual",
+    "failedSummary": false,
+    "summaryMs": 15410,
+    "totalMs": 174155,
+    "stepMs": [
+      20217,
+      28134,
+      46275,
+      22346,
+      26269,
+      69416,
+      15410
+    ]
+  }
+]

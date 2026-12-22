@@ -1,80 +1,71 @@
-# 工业设备数据采集与预测性维护
+# AI 评审助手与工单复核工具
 
-一个工业设备采集与预测性维护演示项目，包含 Modbus 采集、SQLite 时序库与静态看板、
-MQTT 上行，以及基于合成 CSV 的故障分类和剩余寿命回归。核心脚本使用 Python 标准库，
-建模使用 NumPy 和 scikit-learn。
+发起一次方案评审，什么时候值得多请一个模型？如果今天只能复核三成工单，先看哪几条？这两个原型分别用真实模型评审和公开工单做了对照。
 
-主要目的是把工业现场的几个环节串起来跑一遍：设备协议、数据落库与降采样、
-上行传输的可靠性、以及"模型到底比一条固定阈值强多少"。
+**[打开交互演示文件](index.html)**　·　[评审流程](review/)　·　[工单评测](feedback/)　·　[设备事件回放](events/)
 
-## 架构
+打开 [index.html](index.html)，点击 GitHub 文件页的下载按钮，保存后用浏览器打开即可。演示内可换草稿、拖动复核比例、回放消息乱序。所有数据均随页面加载，无需登录或 API 密钥。
 
-    Modbus 模拟从站 --> collector --> SQLite: sensor.db
-                                      |-- mqtt_bridge --> MQTT broker
-                                      `-- ingest --> ts_raw --> rollup --> ts_agg --> dashboard
+## 01　飞书方案评审助手
 
-    make_dataset --> dataset.csv / dataset_hard.csv
-                  `-- train_baseline / train_rul --> 分类与 RUL 对比报告
+在飞书群里提交一条需求，助手负责起草、并行检查技术可行性与验收条件，必要时修改一版。发起人保留最后决定权。遇到需要业务取舍的分歧，可直接返回草稿和评语。
 
-## 快速开始
+![切换同一需求的缺陷稿和修正版，比较三种独立评审意见](images/flow.png)
 
-    # 一键演示：语法检查 → 启从站 → 采集 → 异常检测 → 生成报告与数据集
-    powershell -ExecutionPolicy Bypass -File run_demo.ps1
+**为什么又做了快审入口**
 
-    # 或按步骤
-    python modbus_sim.py                          # 启动模拟从站（5020）
-    python collector.py --duration 60             # 采集 60 秒到 data/sensor.db
-    python ingest.py --source data/sensor.db --db data/tsdb.db --device line1
-    python tsdb.py --db data/tsdb.db rollup --interval 60
-    python dashboard.py --db data/tsdb.db --device line1 --hours 24 --out docs/dashboard.html
+针对复核名额、导出范围、重发去重和补发顺序各准备两版草稿。三个模型各独立检查 8 份草稿，事前只看到需求和当次草稿。双评取技术与验收的交集，只有两边都通过才放行。
 
-    # 建模（需要 scikit-learn）
-    # 复现下面“效果”一节的数字（默认 3000 条 / 20 段也可跑，数字会不同）
-    uv run --python 3.12 --with scikit-learn --with numpy python make_dataset.py --n 4000 --runs 20
-    uv run --python 3.12 --with scikit-learn --with numpy python make_dataset.py --n 4000 --runs 20 --noise 2 --fault-gain 1.2 --out data/dataset_hard.csv
-    uv run --python 3.12 --with scikit-learn --with numpy python train_baseline.py
-    uv run --python 3.12 --with scikit-learn --with numpy python train_rul.py
+| 评审方式 | 拦住缺陷稿 | 放行修正版 |
+| --- | ---: | ---: |
+| GPT 综合评审 | 4 / 4 | 4 / 4 |
+| Claude 技术评审 | 4 / 4 | 3 / 4 |
+| Gemini 验收评审 | 4 / 4 | 4 / 4 |
+| 技术与验收双评 | 4 / 4 | 3 / 4 |
 
-Docker Compose 起全套（模拟器 / 采集 / Broker / 桥接 / 导入 / 降采样 / 看板）：
+四组题里，单模型已能找出预设问题。双评多拦下了一份修正版。技术评审认可方案逻辑，同时建议把“文件包含两条改判”写成“从空表开始，文件恰好两条，编号、类别、重复项都要核对”。这条建议后来用在导出测试里。已有草稿时可以选择一次快审，需要起草和多方意见时再走完整流程。
 
-    docker compose up --build
+[8 份样例](review/paired_cases.json) · [24 次独立评审记录](review/review_records.json) · [复算方式](review/README.md)
 
-## 目录
+## 02　工单分类与复核
 
-    collector.py / modbus_sim.py   Modbus TCP 采集与模拟从站（手写 MBAP + PDU）
-    mqtt_min.py / mqtt_broker_dev.py  最小 MQTT 3.1.1 实现与开发用 Broker
-    mqtt_bridge.py / mqtt_sub.py  存储转发式上行桥接与订阅端
-    tsdb.py                       时序库：写入 / 降采样 / 聚合查询 / 保留策略
-    ingest.py                     采集库到位时序库的幂等导入
-    make_dataset.py               合成退化数据集（可指定运行段数）
-    train_baseline.py / train_rul.py  故障分类与 RUL 回归
-    dashboard.py                  零依赖静态看板（内联 SVG）
-    analyze.py                    单文件特征提取 + 3σ 异常检测 + HTML 报告
-    run_demo.ps1 / Dockerfile / docker-compose.yml / deploy/
-    tests/                        P0 级别的回归用例（MQTT 游标、导入幂等、文档边界）
+从 [Codex 公开议题](https://github.com/openai/codex/issues) 中取五类英文标题，在历史工单里检索相似案例。页面给出推荐类别和依据，允许人工改判并批量导出。选定分类方法后，另取四批共 257 条标题检验效果。
 
-## 效果
+![按批次调整复核上限并观察覆盖的错分数](images/queue.png)
 
-合成数据 20 条独立运行段（每条 200 点），按运行段分组切分，测试段的运行段在训练时未出现：
+| 规则 | 复核量 | 覆盖错分 | 队列外错分 |
+| --- | ---: | ---: | ---: |
+| 验证集固定阈值 | 127 | 49 | 9 |
+| 每批上限 30%，得分差小的优先 | 75 | 37 | 21 |
+| 每批上限 30%，两种方法分类不同的优先 | 75 | 32 | 26 |
 
-    故障分类   阈值基线 F1 0.977 -> 随机森林 0.994（漏报 16 -> 4）【默认集】
-               阈值基线 F1 0.943 -> SVM 0.992（漏报 39 -> 5）【困难集：增益 1.2 + 噪声 x2】
-    RUL 回归   随机森林 MAE 0.29 h / R^2 0.9994【默认集】
-               随机森林 MAE 0.61 h / R^2 0.9976【困难集】
+题目设定是每批都有硬上限，先按两个最高分类得分的差排序，再按工单号消除并列。三成预算下，75 个名额能看到 58 条错分中的 37 条。同量分批随机抽查的期望约为 17 条。若预算放宽到一半，分歧优先覆盖 50 条，分差优先覆盖 48 条。后一个比较属于补充分析，值得用新样本继续验证。
 
-运行 `train_*.py` 会重新生成 `docs/` 下的对比表与报告；
-困难集用 `train_baseline.py --data data/dataset_hard.csv` 与 `train_rul.py --data data/dataset_hard.csv` 复现。
+[不含标题的预测明细](feedback/predictions.json) · [排序与指标](feedback/evaluate.py) · [分类方法](feedback/router.py)
 
-## 已知限制
+## 03　设备断线后的历史异常
 
-1. 数据集是脚本合成的，RUL 标签由 severity 线性映射得到；真实 RUL 需要失效时间数据，
-   且健康样本属于删失数据，正规做法是生存分析。真实轴承数据（如 CWRU）尚未接入。
-2. `std_from()` 用平方和相减计算标准差，在"均值很大、方差极小"时会出现灾难性抵消
-   （当前 demo 的最大误差量级 1e-10，不影响使用）。
-3. `query_agg()` 的端点用浮点参与计算，超出 2^53 的极端整数端点不支持。
-4. 删除水位只对升级后新建的库可靠；已存在的库若缺少该记录，需要显式声明历史删除截点。
-5. 硬件接入（ESP32）、告警通道、Grafana 接入都还没做。
+这道需求来自设备监测项目，也用于测试评审流程。09:45 读数正常，设备断线时出现一次异常，10:00 恢复联网时已经正常。若旧异常先到，只比较时间戳会触发新告警。
 
-## 许可
+![回放断线期间的异常、实时读数与重复消息](images/pump.png)
 
-MIT
+用来源标记区分历史和实时数据。补发记录只写历史，新读数单独推进状态。测试旧异常、同一条重发、当前正常的三种排列，旧规则有两种会误报，新规则在三种排列中均保留了历史且未误报。另有 13 个合成场景覆盖真实新异常、设备重启和来源不明等情况。
+
+[事件处理逻辑](events/event_lab.py) · [验收测试](events/test_events.py) · [采集项目主分支](https://github.com/marity591/predictive-maintenance/tree/main)
+
+## 本机复现
+
+运行环境为 Node.js 24 和 Python 3.12。以下步骤使用预存评审结果和预测明细，可离线执行。
+
+```sh
+node review/demo.mjs
+node review/paired-report.mjs
+node review/policy-check.mjs
+node --test review/workflow.test.mjs review/quick.test.mjs
+python feedback/evaluate.py --percent 30
+python -m unittest discover -s feedback
+python -m unittest discover -s events
+```
+
+本分支独立展示产品和评测实验。模型调用记录均来自专门编写的测试题，界面中的群内案例用题意和步骤耗时重建。工程使用 AI 编程工具辅助开发。交互演示中的液压数据分析基于 Helwig、Pignanelli 和 Schütze (2015) 的 [UCI 液压系统状态监测数据](https://doi.org/10.24432/C5CW21)，按秒聚合并按冷却器工况分组评估，数据采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。
+

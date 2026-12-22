@@ -1,0 +1,2058 @@
+[
+ {
+  "id": 59019,
+  "period": "nov03",
+  "actual": "mcp",
+  "tfidf": "mcp",
+  "pred": "rate-limits",
+  "margin": 0.01710107922554016
+ },
+ {
+  "id": 59045,
+  "period": "nov03",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.4054613709449768
+ },
+ {
+  "id": 59060,
+  "period": "nov03",
+  "actual": "model-behavior",
+  "tfidf": "performance",
+  "pred": "model-behavior",
+  "margin": 0.11788052320480347
+ },
+ {
+  "id": 59064,
+  "period": "nov03",
+  "actual": "mcp",
+  "tfidf": "mcp",
+  "pred": "mcp",
+  "margin": 0.048651158809661865
+ },
+ {
+  "id": 59065,
+  "period": "nov03",
+  "actual": "mcp",
+  "tfidf": "skills",
+  "pred": "performance",
+  "margin": 0.15827664732933044
+ },
+ {
+  "id": 59079,
+  "period": "nov03",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.1328641176223755
+ },
+ {
+  "id": 59086,
+  "period": "nov03",
+  "actual": "performance",
+  "tfidf": "mcp",
+  "pred": "mcp",
+  "margin": 0.012439608573913574
+ },
+ {
+  "id": 59088,
+  "period": "nov03",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.5117260813713074
+ },
+ {
+  "id": 59091,
+  "period": "nov03",
+  "actual": "performance",
+  "tfidf": "performance",
+  "pred": "mcp",
+  "margin": 0.012206703424453735
+ },
+ {
+  "id": 59094,
+  "period": "nov03",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.11928117275238037
+ },
+ {
+  "id": 59096,
+  "period": "nov03",
+  "actual": "skills",
+  "tfidf": "skills",
+  "pred": "skills",
+  "margin": 0.13336166739463806
+ },
+ {
+  "id": 59100,
+  "period": "nov03",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.11154147982597351
+ },
+ {
+  "id": 59112,
+  "period": "nov03",
+  "actual": "model-behavior",
+  "tfidf": "rate-limits",
+  "pred": "model-behavior",
+  "margin": 0.1771530956029892
+ },
+ {
+  "id": 59122,
+  "period": "nov03",
+  "actual": "skills",
+  "tfidf": "skills",
+  "pred": "skills",
+  "margin": 0.12019693851470947
+ },
+ {
+  "id": 59127,
+  "period": "nov03",
+  "actual": "rate-limits",
+  "tfidf": "model-behavior",
+  "pred": "rate-limits",
+  "margin": 0.05496421456336975
+ },
+ {
+  "id": 59128,
+  "period": "nov03",
+  "actual": "model-behavior",
+  "tfidf": "rate-limits",
+  "pred": "performance",
+  "margin": 0.009544402360916138
+ },
+ {
+  "id": 59141,
+  "period": "nov03",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.034306854009628296
+ },
+ {
+  "id": 59145,
+  "period": "nov03",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.14174871146678925
+ },
+ {
+  "id": 59146,
+  "period": "nov03",
+  "actual": "model-behavior",
+  "tfidf": "skills",
+  "pred": "model-behavior",
+  "margin": 0.10109558701515198
+ },
+ {
+  "id": 59156,
+  "period": "nov03",
+  "actual": "performance",
+  "tfidf": "skills",
+  "pred": "skills",
+  "margin": 0.037012383341789246
+ },
+ {
+  "id": 59157,
+  "period": "nov03",
+  "actual": "rate-limits",
+  "tfidf": "performance",
+  "pred": "rate-limits",
+  "margin": 0.021796762943267822
+ },
+ {
+  "id": 59158,
+  "period": "nov03",
+  "actual": "performance",
+  "tfidf": "performance",
+  "pred": "performance",
+  "margin": 0.059129416942596436
+ },
+ {
+  "id": 59175,
+  "period": "nov03",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.2059600055217743
+ },
+ {
+  "id": 59179,
+  "period": "nov03",
+  "actual": "skills",
+  "tfidf": "skills",
+  "pred": "performance",
+  "margin": 0.01039615273475647
+ },
+ {
+  "id": 59184,
+  "period": "nov03",
+  "actual": "skills",
+  "tfidf": "skills",
+  "pred": "skills",
+  "margin": 0.032636016607284546
+ },
+ {
+  "id": 59193,
+  "period": "nov03",
+  "actual": "performance",
+  "tfidf": "performance",
+  "pred": "performance",
+  "margin": 0.05817797780036926
+ },
+ {
+  "id": 59194,
+  "period": "nov03",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.198941171169281
+ },
+ {
+  "id": 59195,
+  "period": "nov03",
+  "actual": "skills",
+  "tfidf": "skills",
+  "pred": "skills",
+  "margin": 0.025958597660064697
+ },
+ {
+  "id": 59212,
+  "period": "nov03",
+  "actual": "mcp",
+  "tfidf": "mcp",
+  "pred": "mcp",
+  "margin": 0.25024542212486267
+ },
+ {
+  "id": 59213,
+  "period": "nov03",
+  "actual": "mcp",
+  "tfidf": "model-behavior",
+  "pred": "mcp",
+  "margin": 0.011297747492790222
+ },
+ {
+  "id": 59222,
+  "period": "nov03",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.2153746336698532
+ },
+ {
+  "id": 59226,
+  "period": "nov03",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.02756229043006897
+ },
+ {
+  "id": 59229,
+  "period": "nov03",
+  "actual": "skills",
+  "tfidf": "skills",
+  "pred": "skills",
+  "margin": 0.15997783839702606
+ },
+ {
+  "id": 59235,
+  "period": "nov03",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.19049152731895447
+ },
+ {
+  "id": 59247,
+  "period": "nov03",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.0903744250535965
+ },
+ {
+  "id": 59266,
+  "period": "nov03",
+  "actual": "model-behavior",
+  "tfidf": "rate-limits",
+  "pred": "model-behavior",
+  "margin": 0.05572931468486786
+ },
+ {
+  "id": 59269,
+  "period": "nov03",
+  "actual": "model-behavior",
+  "tfidf": "rate-limits",
+  "pred": "model-behavior",
+  "margin": 0.06790101528167725
+ },
+ {
+  "id": 59274,
+  "period": "nov03",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "model-behavior",
+  "margin": 0.013215363025665283
+ },
+ {
+  "id": 59285,
+  "period": "nov03",
+  "actual": "performance",
+  "tfidf": "skills",
+  "pred": "performance",
+  "margin": 0.013125970959663391
+ },
+ {
+  "id": 59288,
+  "period": "nov03",
+  "actual": "model-behavior",
+  "tfidf": "rate-limits",
+  "pred": "model-behavior",
+  "margin": 0.1299894154071808
+ },
+ {
+  "id": 59289,
+  "period": "nov03",
+  "actual": "mcp",
+  "tfidf": "mcp",
+  "pred": "mcp",
+  "margin": 0.34554505348205566
+ },
+ {
+  "id": 59298,
+  "period": "nov03",
+  "actual": "performance",
+  "tfidf": "performance",
+  "pred": "performance",
+  "margin": 0.16461530327796936
+ },
+ {
+  "id": 59301,
+  "period": "nov03",
+  "actual": "performance",
+  "tfidf": "performance",
+  "pred": "performance",
+  "margin": 0.28661972284317017
+ },
+ {
+  "id": 59307,
+  "period": "nov03",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.13901644945144653
+ },
+ {
+  "id": 59309,
+  "period": "nov03",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.028935909271240234
+ },
+ {
+  "id": 59311,
+  "period": "nov03",
+  "actual": "rate-limits",
+  "tfidf": "model-behavior",
+  "pred": "rate-limits",
+  "margin": 0.09300476312637329
+ },
+ {
+  "id": 59320,
+  "period": "nov03",
+  "actual": "rate-limits",
+  "tfidf": "mcp",
+  "pred": "rate-limits",
+  "margin": 0.14271047711372375
+ },
+ {
+  "id": 59342,
+  "period": "nov03",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.18730531632900238
+ },
+ {
+  "id": 59347,
+  "period": "nov03",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.3472585678100586
+ },
+ {
+  "id": 59356,
+  "period": "nov03",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "model-behavior",
+  "margin": 0.0407390296459198
+ },
+ {
+  "id": 59363,
+  "period": "nov03",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.4287751317024231
+ },
+ {
+  "id": 59376,
+  "period": "nov03",
+  "actual": "rate-limits",
+  "tfidf": "mcp",
+  "pred": "mcp",
+  "margin": 0.022960424423217773
+ },
+ {
+  "id": 59377,
+  "period": "nov03",
+  "actual": "performance",
+  "tfidf": "performance",
+  "pred": "performance",
+  "margin": 0.02286599576473236
+ },
+ {
+  "id": 59379,
+  "period": "nov03",
+  "actual": "performance",
+  "tfidf": "mcp",
+  "pred": "performance",
+  "margin": 0.11229835450649261
+ },
+ {
+  "id": 59398,
+  "period": "nov03",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.22781024873256683
+ },
+ {
+  "id": 59409,
+  "period": "nov03",
+  "actual": "rate-limits",
+  "tfidf": "performance",
+  "pred": "rate-limits",
+  "margin": 0.03825640678405762
+ },
+ {
+  "id": 59411,
+  "period": "nov03",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.19256749749183655
+ },
+ {
+  "id": 59426,
+  "period": "nov03",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "mcp",
+  "margin": 0.05558529496192932
+ },
+ {
+  "id": 59428,
+  "period": "nov03",
+  "actual": "rate-limits",
+  "tfidf": "model-behavior",
+  "pred": "performance",
+  "margin": 0.009035438299179077
+ },
+ {
+  "id": 59434,
+  "period": "nov03",
+  "actual": "model-behavior",
+  "tfidf": "rate-limits",
+  "pred": "model-behavior",
+  "margin": 0.04798641800880432
+ },
+ {
+  "id": 59452,
+  "period": "nov03",
+  "actual": "skills",
+  "tfidf": "skills",
+  "pred": "skills",
+  "margin": 0.0972830057144165
+ },
+ {
+  "id": 59460,
+  "period": "nov03",
+  "actual": "performance",
+  "tfidf": "performance",
+  "pred": "performance",
+  "margin": 0.12574255466461182
+ },
+ {
+  "id": 59467,
+  "period": "nov03",
+  "actual": "performance",
+  "tfidf": "model-behavior",
+  "pred": "performance",
+  "margin": 0.03364953398704529
+ },
+ {
+  "id": 59482,
+  "period": "nov03",
+  "actual": "skills",
+  "tfidf": "skills",
+  "pred": "skills",
+  "margin": 0.11619707942008972
+ },
+ {
+  "id": 59485,
+  "period": "nov03",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.1331845372915268
+ },
+ {
+  "id": 59487,
+  "period": "nov03",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.2532244026660919
+ },
+ {
+  "id": 59490,
+  "period": "nov03",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.09076710045337677
+ },
+ {
+  "id": 59492,
+  "period": "nov03",
+  "actual": "model-behavior",
+  "tfidf": "mcp",
+  "pred": "model-behavior",
+  "margin": 0.036170363426208496
+ },
+ {
+  "id": 59500,
+  "period": "nov03",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.10966894030570984
+ },
+ {
+  "id": 59513,
+  "period": "nov03",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.038958027958869934
+ },
+ {
+  "id": 59515,
+  "period": "nov03",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.047676026821136475
+ },
+ {
+  "id": 59516,
+  "period": "nov03",
+  "actual": "skills",
+  "tfidf": "skills",
+  "pred": "skills",
+  "margin": 0.1304745227098465
+ },
+ {
+  "id": 59519,
+  "period": "nov03",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.005574241280555725
+ },
+ {
+  "id": 61933,
+  "period": "nov17",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.16029052436351776
+ },
+ {
+  "id": 61957,
+  "period": "nov17",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.22778497636318207
+ },
+ {
+  "id": 61965,
+  "period": "nov17",
+  "actual": "model-behavior",
+  "tfidf": "mcp",
+  "pred": "model-behavior",
+  "margin": 0.0601254403591156
+ },
+ {
+  "id": 61984,
+  "period": "nov17",
+  "actual": "rate-limits",
+  "tfidf": "mcp",
+  "pred": "mcp",
+  "margin": 0.050652265548706055
+ },
+ {
+  "id": 61994,
+  "period": "nov17",
+  "actual": "mcp",
+  "tfidf": "skills",
+  "pred": "skills",
+  "margin": 0.004312694072723389
+ },
+ {
+  "id": 61999,
+  "period": "nov17",
+  "actual": "model-behavior",
+  "tfidf": "skills",
+  "pred": "model-behavior",
+  "margin": 0.04346771538257599
+ },
+ {
+  "id": 62000,
+  "period": "nov17",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.03631231188774109
+ },
+ {
+  "id": 62001,
+  "period": "nov17",
+  "actual": "skills",
+  "tfidf": "model-behavior",
+  "pred": "mcp",
+  "margin": 0.03031855821609497
+ },
+ {
+  "id": 62004,
+  "period": "nov17",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.18278610706329346
+ },
+ {
+  "id": 62013,
+  "period": "nov17",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.11180992424488068
+ },
+ {
+  "id": 62015,
+  "period": "nov17",
+  "actual": "model-behavior",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.01412200927734375
+ },
+ {
+  "id": 62018,
+  "period": "nov17",
+  "actual": "mcp",
+  "tfidf": "mcp",
+  "pred": "mcp",
+  "margin": 0.060175925493240356
+ },
+ {
+  "id": 62021,
+  "period": "nov17",
+  "actual": "model-behavior",
+  "tfidf": "mcp",
+  "pred": "mcp",
+  "margin": 0.16088446974754333
+ },
+ {
+  "id": 62029,
+  "period": "nov17",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.13629576563835144
+ },
+ {
+  "id": 62035,
+  "period": "nov17",
+  "actual": "performance",
+  "tfidf": "rate-limits",
+  "pred": "model-behavior",
+  "margin": 0.015495330095291138
+ },
+ {
+  "id": 62038,
+  "period": "nov17",
+  "actual": "performance",
+  "tfidf": "model-behavior",
+  "pred": "performance",
+  "margin": 0.07643657922744751
+ },
+ {
+  "id": 62049,
+  "period": "nov17",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.24501705169677734
+ },
+ {
+  "id": 62053,
+  "period": "nov17",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.3051413297653198
+ },
+ {
+  "id": 62069,
+  "period": "nov17",
+  "actual": "mcp",
+  "tfidf": "skills",
+  "pred": "mcp",
+  "margin": 0.024938255548477173
+ },
+ {
+  "id": 62087,
+  "period": "nov17",
+  "actual": "performance",
+  "tfidf": "performance",
+  "pred": "model-behavior",
+  "margin": 0.008892670273780823
+ },
+ {
+  "id": 62097,
+  "period": "nov17",
+  "actual": "performance",
+  "tfidf": "performance",
+  "pred": "performance",
+  "margin": 0.04033753275871277
+ },
+ {
+  "id": 62101,
+  "period": "nov17",
+  "actual": "skills",
+  "tfidf": "skills",
+  "pred": "skills",
+  "margin": 0.17845302820205688
+ },
+ {
+  "id": 62108,
+  "period": "nov17",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.022335708141326904
+ },
+ {
+  "id": 62109,
+  "period": "nov17",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "skills",
+  "margin": 0.001094430685043335
+ },
+ {
+  "id": 62130,
+  "period": "nov17",
+  "actual": "model-behavior",
+  "tfidf": "mcp",
+  "pred": "model-behavior",
+  "margin": 0.06828957796096802
+ },
+ {
+  "id": 62154,
+  "period": "nov17",
+  "actual": "mcp",
+  "tfidf": "skills",
+  "pred": "mcp",
+  "margin": 0.013491034507751465
+ },
+ {
+  "id": 62156,
+  "period": "nov17",
+  "actual": "mcp",
+  "tfidf": "performance",
+  "pred": "mcp",
+  "margin": 0.013174980878829956
+ },
+ {
+  "id": 62167,
+  "period": "nov17",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.12779343128204346
+ },
+ {
+  "id": 62189,
+  "period": "nov17",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "rate-limits",
+  "margin": 0.010098099708557129
+ },
+ {
+  "id": 62195,
+  "period": "nov17",
+  "actual": "model-behavior",
+  "tfidf": "rate-limits",
+  "pred": "model-behavior",
+  "margin": 0.00816306471824646
+ },
+ {
+  "id": 62196,
+  "period": "nov17",
+  "actual": "skills",
+  "tfidf": "skills",
+  "pred": "skills",
+  "margin": 0.07813359797000885
+ },
+ {
+  "id": 62197,
+  "period": "nov17",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.17333784699440002
+ },
+ {
+  "id": 62203,
+  "period": "nov17",
+  "actual": "performance",
+  "tfidf": "performance",
+  "pred": "performance",
+  "margin": 0.20423221588134766
+ },
+ {
+  "id": 62216,
+  "period": "nov17",
+  "actual": "mcp",
+  "tfidf": "mcp",
+  "pred": "mcp",
+  "margin": 0.0465480238199234
+ },
+ {
+  "id": 62220,
+  "period": "nov17",
+  "actual": "performance",
+  "tfidf": "model-behavior",
+  "pred": "mcp",
+  "margin": 0.04454794526100159
+ },
+ {
+  "id": 62232,
+  "period": "nov17",
+  "actual": "mcp",
+  "tfidf": "mcp",
+  "pred": "mcp",
+  "margin": 0.1545301377773285
+ },
+ {
+  "id": 62235,
+  "period": "nov17",
+  "actual": "mcp",
+  "tfidf": "skills",
+  "pred": "mcp",
+  "margin": 0.10463395714759827
+ },
+ {
+  "id": 62241,
+  "period": "nov17",
+  "actual": "performance",
+  "tfidf": "performance",
+  "pred": "skills",
+  "margin": 0.05454118549823761
+ },
+ {
+  "id": 62246,
+  "period": "nov17",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "model-behavior",
+  "margin": 0.0011181533336639404
+ },
+ {
+  "id": 62248,
+  "period": "nov17",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.20127741992473602
+ },
+ {
+  "id": 62250,
+  "period": "nov17",
+  "actual": "model-behavior",
+  "tfidf": "rate-limits",
+  "pred": "model-behavior",
+  "margin": 0.11478334665298462
+ },
+ {
+  "id": 62254,
+  "period": "nov17",
+  "actual": "mcp",
+  "tfidf": "mcp",
+  "pred": "mcp",
+  "margin": 0.13237273693084717
+ },
+ {
+  "id": 62255,
+  "period": "nov17",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.3378790616989136
+ },
+ {
+  "id": 62258,
+  "period": "nov17",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.11743876338005066
+ },
+ {
+  "id": 62260,
+  "period": "nov17",
+  "actual": "model-behavior",
+  "tfidf": "skills",
+  "pred": "skills",
+  "margin": 0.016573742032051086
+ },
+ {
+  "id": 62262,
+  "period": "nov17",
+  "actual": "performance",
+  "tfidf": "performance",
+  "pred": "performance",
+  "margin": 0.09826800227165222
+ },
+ {
+  "id": 62265,
+  "period": "nov17",
+  "actual": "rate-limits",
+  "tfidf": "mcp",
+  "pred": "mcp",
+  "margin": 0.05714154243469238
+ },
+ {
+  "id": 62268,
+  "period": "nov17",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "rate-limits",
+  "margin": 0.013548552989959717
+ },
+ {
+  "id": 62277,
+  "period": "nov17",
+  "actual": "performance",
+  "tfidf": "performance",
+  "pred": "performance",
+  "margin": 0.16334247589111328
+ },
+ {
+  "id": 62278,
+  "period": "nov17",
+  "actual": "mcp",
+  "tfidf": "mcp",
+  "pred": "mcp",
+  "margin": 0.19716525077819824
+ },
+ {
+  "id": 62280,
+  "period": "nov17",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.21729408204555511
+ },
+ {
+  "id": 62281,
+  "period": "nov17",
+  "actual": "model-behavior",
+  "tfidf": "mcp",
+  "pred": "mcp",
+  "margin": 0.1423170566558838
+ },
+ {
+  "id": 62286,
+  "period": "nov17",
+  "actual": "performance",
+  "tfidf": "skills",
+  "pred": "performance",
+  "margin": 0.08429946005344391
+ },
+ {
+  "id": 62287,
+  "period": "nov17",
+  "actual": "performance",
+  "tfidf": "performance",
+  "pred": "performance",
+  "margin": 0.023342370986938477
+ },
+ {
+  "id": 62289,
+  "period": "nov17",
+  "actual": "skills",
+  "tfidf": "rate-limits",
+  "pred": "performance",
+  "margin": 0.08235174417495728
+ },
+ {
+  "id": 62306,
+  "period": "nov17",
+  "actual": "performance",
+  "tfidf": "performance",
+  "pred": "performance",
+  "margin": 0.11313414573669434
+ },
+ {
+  "id": 62311,
+  "period": "nov17",
+  "actual": "mcp",
+  "tfidf": "skills",
+  "pred": "skills",
+  "margin": 0.052009403705596924
+ },
+ {
+  "id": 62312,
+  "period": "nov17",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.007939353585243225
+ },
+ {
+  "id": 62322,
+  "period": "nov17",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.1219298392534256
+ },
+ {
+  "id": 62330,
+  "period": "nov17",
+  "actual": "model-behavior",
+  "tfidf": "skills",
+  "pred": "model-behavior",
+  "margin": 0.024039238691329956
+ },
+ {
+  "id": 62345,
+  "period": "nov17",
+  "actual": "model-behavior",
+  "tfidf": "rate-limits",
+  "pred": "model-behavior",
+  "margin": 0.038149088621139526
+ },
+ {
+  "id": 62359,
+  "period": "nov17",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.18487977981567383
+ },
+ {
+  "id": 62361,
+  "period": "nov17",
+  "actual": "performance",
+  "tfidf": "performance",
+  "pred": "performance",
+  "margin": 0.12050580978393555
+ },
+ {
+  "id": 62364,
+  "period": "nov17",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.20368438959121704
+ },
+ {
+  "id": 62365,
+  "period": "nov17",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.22076691687107086
+ },
+ {
+  "id": 62381,
+  "period": "nov17",
+  "actual": "model-behavior",
+  "tfidf": "skills",
+  "pred": "model-behavior",
+  "margin": 0.04538680613040924
+ },
+ {
+  "id": 64840,
+  "period": "dec01",
+  "actual": "performance",
+  "tfidf": "performance",
+  "pred": "performance",
+  "margin": 0.0845392495393753
+ },
+ {
+  "id": 64860,
+  "period": "dec01",
+  "actual": "performance",
+  "tfidf": "performance",
+  "pred": "performance",
+  "margin": 0.058748409152030945
+ },
+ {
+  "id": 64867,
+  "period": "dec01",
+  "actual": "performance",
+  "tfidf": "skills",
+  "pred": "rate-limits",
+  "margin": 0.03849706053733826
+ },
+ {
+  "id": 64921,
+  "period": "dec01",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.2421460747718811
+ },
+ {
+  "id": 64922,
+  "period": "dec01",
+  "actual": "skills",
+  "tfidf": "skills",
+  "pred": "skills",
+  "margin": 0.09224893152713776
+ },
+ {
+  "id": 64959,
+  "period": "dec01",
+  "actual": "skills",
+  "tfidf": "skills",
+  "pred": "skills",
+  "margin": 0.05734780430793762
+ },
+ {
+  "id": 64962,
+  "period": "dec01",
+  "actual": "skills",
+  "tfidf": "skills",
+  "pred": "skills",
+  "margin": 0.11261041462421417
+ },
+ {
+  "id": 64965,
+  "period": "dec01",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.0719103217124939
+ },
+ {
+  "id": 64970,
+  "period": "dec01",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.09360045194625854
+ },
+ {
+  "id": 64983,
+  "period": "dec01",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.20198532938957214
+ },
+ {
+  "id": 64984,
+  "period": "dec01",
+  "actual": "model-behavior",
+  "tfidf": "rate-limits",
+  "pred": "model-behavior",
+  "margin": 0.1296972781419754
+ },
+ {
+  "id": 64985,
+  "period": "dec01",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.11128407716751099
+ },
+ {
+  "id": 64989,
+  "period": "dec01",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.12867328524589539
+ },
+ {
+  "id": 65003,
+  "period": "dec01",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.43190714716911316
+ },
+ {
+  "id": 65019,
+  "period": "dec01",
+  "actual": "rate-limits",
+  "tfidf": "mcp",
+  "pred": "rate-limits",
+  "margin": 0.019208401441574097
+ },
+ {
+  "id": 65031,
+  "period": "dec01",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.05607032775878906
+ },
+ {
+  "id": 65051,
+  "period": "dec01",
+  "actual": "rate-limits",
+  "tfidf": "performance",
+  "pred": "performance",
+  "margin": 0.034460753202438354
+ },
+ {
+  "id": 65055,
+  "period": "dec01",
+  "actual": "mcp",
+  "tfidf": "mcp",
+  "pred": "mcp",
+  "margin": 0.2793487310409546
+ },
+ {
+  "id": 65059,
+  "period": "dec01",
+  "actual": "mcp",
+  "tfidf": "skills",
+  "pred": "mcp",
+  "margin": 0.12347686290740967
+ },
+ {
+  "id": 65080,
+  "period": "dec01",
+  "actual": "skills",
+  "tfidf": "skills",
+  "pred": "skills",
+  "margin": 0.22853675484657288
+ },
+ {
+  "id": 65088,
+  "period": "dec01",
+  "actual": "model-behavior",
+  "tfidf": "rate-limits",
+  "pred": "model-behavior",
+  "margin": 0.021878749132156372
+ },
+ {
+  "id": 65098,
+  "period": "dec01",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.18041712045669556
+ },
+ {
+  "id": 65102,
+  "period": "dec01",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.1313587725162506
+ },
+ {
+  "id": 65131,
+  "period": "dec01",
+  "actual": "model-behavior",
+  "tfidf": "performance",
+  "pred": "mcp",
+  "margin": 0.10838973522186279
+ },
+ {
+  "id": 65136,
+  "period": "dec01",
+  "actual": "model-behavior",
+  "tfidf": "mcp",
+  "pred": "model-behavior",
+  "margin": 0.07923310995101929
+ },
+ {
+  "id": 65144,
+  "period": "dec01",
+  "actual": "performance",
+  "tfidf": "performance",
+  "pred": "mcp",
+  "margin": 0.0021348893642425537
+ },
+ {
+  "id": 65147,
+  "period": "dec01",
+  "actual": "model-behavior",
+  "tfidf": "mcp",
+  "pred": "model-behavior",
+  "margin": 0.042419224977493286
+ },
+ {
+  "id": 65150,
+  "period": "dec01",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.18598449230194092
+ },
+ {
+  "id": 65152,
+  "period": "dec01",
+  "actual": "skills",
+  "tfidf": "mcp",
+  "pred": "skills",
+  "margin": 0.05202259123325348
+ },
+ {
+  "id": 65163,
+  "period": "dec01",
+  "actual": "mcp",
+  "tfidf": "mcp",
+  "pred": "mcp",
+  "margin": 0.07731860876083374
+ },
+ {
+  "id": 65169,
+  "period": "dec01",
+  "actual": "model-behavior",
+  "tfidf": "mcp",
+  "pred": "model-behavior",
+  "margin": 0.026054590940475464
+ },
+ {
+  "id": 65178,
+  "period": "dec01",
+  "actual": "model-behavior",
+  "tfidf": "rate-limits",
+  "pred": "model-behavior",
+  "margin": 0.004792854189872742
+ },
+ {
+  "id": 65180,
+  "period": "dec01",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.09170977771282196
+ },
+ {
+  "id": 65187,
+  "period": "dec01",
+  "actual": "rate-limits",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.041627123951911926
+ },
+ {
+  "id": 65189,
+  "period": "dec01",
+  "actual": "performance",
+  "tfidf": "skills",
+  "pred": "model-behavior",
+  "margin": 0.04204240441322327
+ },
+ {
+  "id": 65194,
+  "period": "dec01",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.228750541806221
+ },
+ {
+  "id": 65196,
+  "period": "dec01",
+  "actual": "performance",
+  "tfidf": "rate-limits",
+  "pred": "performance",
+  "margin": 0.025749415159225464
+ },
+ {
+  "id": 65198,
+  "period": "dec01",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.030796825885772705
+ },
+ {
+  "id": 65202,
+  "period": "dec01",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.28068575263023376
+ },
+ {
+  "id": 65205,
+  "period": "dec01",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.09643387794494629
+ },
+ {
+  "id": 65207,
+  "period": "dec01",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "performance",
+  "margin": 0.02309170365333557
+ },
+ {
+  "id": 65213,
+  "period": "dec01",
+  "actual": "mcp",
+  "tfidf": "mcp",
+  "pred": "performance",
+  "margin": 0.08311434090137482
+ },
+ {
+  "id": 65222,
+  "period": "dec01",
+  "actual": "model-behavior",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.046120285987854004
+ },
+ {
+  "id": 65224,
+  "period": "dec01",
+  "actual": "mcp",
+  "tfidf": "model-behavior",
+  "pred": "mcp",
+  "margin": 0.05441407859325409
+ },
+ {
+  "id": 65225,
+  "period": "dec01",
+  "actual": "mcp",
+  "tfidf": "mcp",
+  "pred": "mcp",
+  "margin": 0.2361845076084137
+ },
+ {
+  "id": 65226,
+  "period": "dec01",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.38332098722457886
+ },
+ {
+  "id": 65231,
+  "period": "dec01",
+  "actual": "model-behavior",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.005260080099105835
+ },
+ {
+  "id": 65233,
+  "period": "dec01",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.23939065635204315
+ },
+ {
+  "id": 65242,
+  "period": "dec01",
+  "actual": "mcp",
+  "tfidf": "mcp",
+  "pred": "mcp",
+  "margin": 0.35061854124069214
+ },
+ {
+  "id": 65246,
+  "period": "dec01",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.03053608536720276
+ },
+ {
+  "id": 65247,
+  "period": "dec01",
+  "actual": "performance",
+  "tfidf": "skills",
+  "pred": "performance",
+  "margin": 0.059976816177368164
+ },
+ {
+  "id": 65266,
+  "period": "dec01",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.14253857731819153
+ },
+ {
+  "id": 65267,
+  "period": "dec01",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.02174544334411621
+ },
+ {
+  "id": 65270,
+  "period": "dec01",
+  "actual": "mcp",
+  "tfidf": "mcp",
+  "pred": "mcp",
+  "margin": 0.02416852116584778
+ },
+ {
+  "id": 65275,
+  "period": "dec01",
+  "actual": "model-behavior",
+  "tfidf": "skills",
+  "pred": "mcp",
+  "margin": 0.019800886511802673
+ },
+ {
+  "id": 65278,
+  "period": "dec01",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.259954035282135
+ },
+ {
+  "id": 65282,
+  "period": "dec01",
+  "actual": "rate-limits",
+  "tfidf": "performance",
+  "pred": "performance",
+  "margin": 0.10968950390815735
+ },
+ {
+  "id": 65283,
+  "period": "dec01",
+  "actual": "performance",
+  "tfidf": "skills",
+  "pred": "performance",
+  "margin": 0.03028792142868042
+ },
+ {
+  "id": 65284,
+  "period": "dec01",
+  "actual": "mcp",
+  "tfidf": "mcp",
+  "pred": "mcp",
+  "margin": 0.16565462946891785
+ },
+ {
+  "id": 65285,
+  "period": "dec01",
+  "actual": "performance",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.01564463973045349
+ },
+ {
+  "id": 65288,
+  "period": "dec01",
+  "actual": "performance",
+  "tfidf": "performance",
+  "pred": "performance",
+  "margin": 0.06755629181861877
+ },
+ {
+  "id": 65291,
+  "period": "dec01",
+  "actual": "model-behavior",
+  "tfidf": "rate-limits",
+  "pred": "model-behavior",
+  "margin": 0.03885519504547119
+ },
+ {
+  "id": 65296,
+  "period": "dec01",
+  "actual": "mcp",
+  "tfidf": "mcp",
+  "pred": "mcp",
+  "margin": 0.04349851608276367
+ },
+ {
+  "id": 65314,
+  "period": "dec01",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.05439363420009613
+ },
+ {
+  "id": 65320,
+  "period": "dec01",
+  "actual": "mcp",
+  "tfidf": "mcp",
+  "pred": "mcp",
+  "margin": 0.1638643741607666
+ },
+ {
+  "id": 65331,
+  "period": "dec01",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.13776428997516632
+ },
+ {
+  "id": 65358,
+  "period": "dec01",
+  "actual": "performance",
+  "tfidf": "performance",
+  "pred": "mcp",
+  "margin": 0.04646991193294525
+ },
+ {
+  "id": 69702,
+  "period": "dec21",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.11126717925071716
+ },
+ {
+  "id": 69703,
+  "period": "dec21",
+  "actual": "model-behavior",
+  "tfidf": "rate-limits",
+  "pred": "performance",
+  "margin": 0.020073935389518738
+ },
+ {
+  "id": 69709,
+  "period": "dec21",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.09587791562080383
+ },
+ {
+  "id": 69717,
+  "period": "dec21",
+  "actual": "model-behavior",
+  "tfidf": "mcp",
+  "pred": "performance",
+  "margin": 0.030083298683166504
+ },
+ {
+  "id": 69724,
+  "period": "dec21",
+  "actual": "model-behavior",
+  "tfidf": "skills",
+  "pred": "model-behavior",
+  "margin": 0.004344508051872253
+ },
+ {
+  "id": 69725,
+  "period": "dec21",
+  "actual": "model-behavior",
+  "tfidf": "skills",
+  "pred": "model-behavior",
+  "margin": 0.004989594221115112
+ },
+ {
+  "id": 69732,
+  "period": "dec21",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.10609444975852966
+ },
+ {
+  "id": 69743,
+  "period": "dec21",
+  "actual": "performance",
+  "tfidf": "rate-limits",
+  "pred": "performance",
+  "margin": 0.030614137649536133
+ },
+ {
+  "id": 69747,
+  "period": "dec21",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.1103086918592453
+ },
+ {
+  "id": 69759,
+  "period": "dec21",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.027522504329681396
+ },
+ {
+  "id": 69762,
+  "period": "dec21",
+  "actual": "model-behavior",
+  "tfidf": "skills",
+  "pred": "skills",
+  "margin": 0.08622269332408905
+ },
+ {
+  "id": 69774,
+  "period": "dec21",
+  "actual": "mcp",
+  "tfidf": "skills",
+  "pred": "mcp",
+  "margin": 0.10064616799354553
+ },
+ {
+  "id": 69775,
+  "period": "dec21",
+  "actual": "model-behavior",
+  "tfidf": "rate-limits",
+  "pred": "model-behavior",
+  "margin": 0.03258727490901947
+ },
+ {
+  "id": 69784,
+  "period": "dec21",
+  "actual": "performance",
+  "tfidf": "mcp",
+  "pred": "mcp",
+  "margin": 0.003725603222846985
+ },
+ {
+  "id": 69804,
+  "period": "dec21",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.049869462847709656
+ },
+ {
+  "id": 69806,
+  "period": "dec21",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.031670570373535156
+ },
+ {
+  "id": 69808,
+  "period": "dec21",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.17259511351585388
+ },
+ {
+  "id": 69810,
+  "period": "dec21",
+  "actual": "model-behavior",
+  "tfidf": "mcp",
+  "pred": "mcp",
+  "margin": 0.015492498874664307
+ },
+ {
+  "id": 69814,
+  "period": "dec21",
+  "actual": "model-behavior",
+  "tfidf": "rate-limits",
+  "pred": "mcp",
+  "margin": 0.06899058818817139
+ },
+ {
+  "id": 69823,
+  "period": "dec21",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.1291324645280838
+ },
+ {
+  "id": 69825,
+  "period": "dec21",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "performance",
+  "margin": 0.018893718719482422
+ },
+ {
+  "id": 69826,
+  "period": "dec21",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.0580504834651947
+ },
+ {
+  "id": 69831,
+  "period": "dec21",
+  "actual": "model-behavior",
+  "tfidf": "performance",
+  "pred": "model-behavior",
+  "margin": 0.04016962647438049
+ },
+ {
+  "id": 69835,
+  "period": "dec21",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "rate-limits",
+  "margin": 0.006704553961753845
+ },
+ {
+  "id": 69841,
+  "period": "dec21",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.17543120682239532
+ },
+ {
+  "id": 69842,
+  "period": "dec21",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.07540348172187805
+ },
+ {
+  "id": 69847,
+  "period": "dec21",
+  "actual": "model-behavior",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.0030377209186553955
+ },
+ {
+  "id": 69850,
+  "period": "dec21",
+  "actual": "skills",
+  "tfidf": "skills",
+  "pred": "skills",
+  "margin": 0.08195957541465759
+ },
+ {
+  "id": 69859,
+  "period": "dec21",
+  "actual": "model-behavior",
+  "tfidf": "rate-limits",
+  "pred": "mcp",
+  "margin": 0.06302545964717865
+ },
+ {
+  "id": 69873,
+  "period": "dec21",
+  "actual": "mcp",
+  "tfidf": "skills",
+  "pred": "mcp",
+  "margin": 0.14003945887088776
+ },
+ {
+  "id": 69875,
+  "period": "dec21",
+  "actual": "rate-limits",
+  "tfidf": "model-behavior",
+  "pred": "rate-limits",
+  "margin": 0.0281544029712677
+ },
+ {
+  "id": 69881,
+  "period": "dec21",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.12230512499809265
+ },
+ {
+  "id": 69884,
+  "period": "dec21",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.046089187264442444
+ },
+ {
+  "id": 69910,
+  "period": "dec21",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.22856029868125916
+ },
+ {
+  "id": 69914,
+  "period": "dec21",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.017027825117111206
+ },
+ {
+  "id": 69919,
+  "period": "dec21",
+  "actual": "performance",
+  "tfidf": "mcp",
+  "pred": "performance",
+  "margin": 0.1423848569393158
+ },
+ {
+  "id": 69920,
+  "period": "dec21",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.15719161927700043
+ },
+ {
+  "id": 69941,
+  "period": "dec21",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.027272790670394897
+ },
+ {
+  "id": 69946,
+  "period": "dec21",
+  "actual": "model-behavior",
+  "tfidf": "performance",
+  "pred": "model-behavior",
+  "margin": 0.0941830575466156
+ },
+ {
+  "id": 69949,
+  "period": "dec21",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.12338089942932129
+ },
+ {
+  "id": 69951,
+  "period": "dec21",
+  "actual": "model-behavior",
+  "tfidf": "rate-limits",
+  "pred": "model-behavior",
+  "margin": 0.027038007974624634
+ },
+ {
+  "id": 69958,
+  "period": "dec21",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "rate-limits",
+  "margin": 0.0009665936231613159
+ },
+ {
+  "id": 69969,
+  "period": "dec21",
+  "actual": "rate-limits",
+  "tfidf": "rate-limits",
+  "pred": "rate-limits",
+  "margin": 0.19678610563278198
+ },
+ {
+  "id": 69972,
+  "period": "dec21",
+  "actual": "mcp",
+  "tfidf": "performance",
+  "pred": "model-behavior",
+  "margin": 0.030313700437545776
+ },
+ {
+  "id": 69974,
+  "period": "dec21",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "rate-limits",
+  "margin": 0.021937578916549683
+ },
+ {
+  "id": 69977,
+  "period": "dec21",
+  "actual": "performance",
+  "tfidf": "performance",
+  "pred": "performance",
+  "margin": 0.0511040985584259
+ },
+ {
+  "id": 69978,
+  "period": "dec21",
+  "actual": "performance",
+  "tfidf": "performance",
+  "pred": "performance",
+  "margin": 0.13670885562896729
+ },
+ {
+  "id": 69979,
+  "period": "dec21",
+  "actual": "model-behavior",
+  "tfidf": "mcp",
+  "pred": "model-behavior",
+  "margin": 0.027648329734802246
+ },
+ {
+  "id": 69981,
+  "period": "dec21",
+  "actual": "rate-limits",
+  "tfidf": "mcp",
+  "pred": "mcp",
+  "margin": 0.00849577784538269
+ },
+ {
+  "id": 69987,
+  "period": "dec21",
+  "actual": "model-behavior",
+  "tfidf": "model-behavior",
+  "pred": "model-behavior",
+  "margin": 0.04480674862861633
+ },
+ {
+  "id": 69988,
+  "period": "dec21",
+  "actual": "skills",
+  "tfidf": "skills",
+  "pred": "skills",
+  "margin": 0.010758593678474426
+ }
+]

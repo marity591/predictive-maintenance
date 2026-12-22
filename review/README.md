@@ -2,6 +2,12 @@
 
 [回到作品首页](../README.md) · [核心逻辑](workflow.mjs) · [快审样例](demo.mjs)
 
+## 新增数据联审
+
+[运行问数示例](desk/README.md)　·　[工具定义与 SQL](desk/metrics.mjs)　·　[工作流接入](workflow.mjs)
+
+分析、追问和联审接入新工具。将 makeAnalyst 创建的函数作为 analyst 传入 makeReceiver，按需绑定模型和消息回复函数。查表可离线使用。原有快审与完整评审继续保留。
+
 ## 演示
 
 在仓库根目录用 Node.js 24 执行。无需安装依赖。
@@ -11,7 +17,7 @@ node review/demo.mjs S8
 node review/demo.mjs H4
 node review/paired-report.mjs
 node review/policy-check.mjs
-node --test review/workflow.test.mjs review/quick.test.mjs
+node --test review/workflow.test.mjs review/quick.test.mjs review/desk/tools.test.mjs
 ```
 
 S8 和 H4 是同一个导出需求的两份草稿。输入草稿后，示例会把对应的历史评语送回流程，显示回执和评审结果。更换题目可查看 [题库](paired_cases.json) 中的编号。
@@ -29,5 +35,7 @@ S8 和 H4 是同一个导出需求的两份草稿。输入草稿后，示例会�
 - [独立评审](paired-report.mjs) 使用 8 份草稿和 24 条真实模型判断。缺陷版应拦截，修正版应放行。双评使用相同输入下两个角色的既有判断。每份只试一次，样本和角色有限，不能将结果解释为通用模型排名。
 - [流程回放](policy-check.mjs) 用相同的预设回复驱动两个版本。20 组预设场景各跑两遍，11 组少一次汇总，20 组最终状态相同。另回放两个简化的历史分支。这些调用数用于比较流程，不是在线费用估算。
 
-设计参考了 [Anthropic 的工作流分解](https://www.anthropic.com/engineering/building-effective-agents) 和 [Agent 评测方法](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)。本实现的步骤由程序编排，外部账户和模型适配层不随项目分发。
+设计参考了 [Anthropic 的工作流分解](https://www.anthropic.com/engineering/building-effective-agents) 和 [Agent 评测方法](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)。起草和评审的步骤由程序编排。数据查询由模型选择工具，相关适配代码见 desk 目录。外部账号和真实群聊配置由使用者自己提供。
+
+
 

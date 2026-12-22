@@ -2,7 +2,13 @@
 
 [回到作品首页](../README.md) · [评测代码](evaluate.py) · [预测结果](predictions.json)
 
-## 先复算
+## 七批数据复验
+
+将最初 350 条用于参考库构建和方案比较，另取互不重叠的四批 257 条和三批 243 条历史工单。合计 500 条，分对 371 条。每批三成名额下，146 条候选中有 80 条与仓库标签不同，分歧优先覆盖 73 条。复核上限调到五成时，对应结果是 110 对 106。两种顺序的优劣在各批并不固定。
+
+在自己的 MySQL 8 练习库中执行 [verify_500.sql](verify_500.sql)，同一连接里只创建临时表。也可以用 Node.js 24 在仓库根目录运行 node review/desk/demo.mjs pooled。首轮样本为 11 月 3 日、11 月 17 日、12 月 1 日和 12 月 21 日起的四批。复验选 11 月 10 日、11 月 24 日和 12 月 8 日起的三批。两轮都按时间、编号和标题词集去重，排除无法归入单一目标类的标题。数据来自 [Codex 公开议题](https://github.com/openai/codex/issues)，保留编号与派生字段。
+
+## 先复算首轮四批
 
 在仓库根目录执行下面的命令，只用 Python 3.12 标准库。
 
@@ -26,4 +32,6 @@ python -m unittest discover -s feedback
 [router.py](router.py) 中的 route_titles 接收参考标题列表、同序的目标标签和待分流标题。每类至少三条参考数据。编码需要 NumPy、PyTorch、Transformers 及本地 BGE 权重。用环境变量 MODEL_DIR 指定权重文件夹，默认仅加载本地缓存。
 
 公开包仅含重算指标需要的数值与分类，不分发整批原始标题、作者或评论。可使用编号到原仓库查看单条公开反馈，如 [#65282](https://github.com/openai/codex/issues/65282)。方案参考了 [VS Code 的议题分流实践](https://github.com/microsoft/vscode/wiki/Automated-Issue-Triaging)。
+
+
 

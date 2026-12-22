@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {invoke,queue} from './metrics.mjs';
-import {verifiedReport,rates} from './assist.mjs';
+import {verifiedReport,rates,plainRun} from './assist.mjs';
 import {verifiedCall} from './client.mjs';
 import {makeWorkflow} from '../workflow.mjs';
 const data=JSON.parse(readFileSync(new URL('./snapshot.json',import.meta.url),'utf8'));
@@ -67,7 +67,8 @@ test('reproduce the twelve observed routing examples against live SQL',()=>{
  for(const r of examples.reports){
   const calls=r.calls.map(x=>call(x.name,x.args));
   const report=verifiedReport(r.question,r.previous,{calls});
-  assert.equal(report.verified,r.status==='verified',r.id);assert.equal(report.text,r.text,r.id);
+  assert.equal(report.verified,r.status==='verified',r.id);// Keep the original captured wording. The follow-up experiment qualified the suggestion.
+  assert.equal(report.text,r.text.replace('可以在下一批优先抽查该类。','可用其他批次检验这一比例是否稳定。'),r.id);
  }
 });
 test('different ranking wins at 50% only in the first four batches',()=>{
@@ -152,3 +153,43 @@ test('missing model, clarification, timeout and independent review failure',asyn
  const x=start(t);await x.send('联审 工单三成',{available:['gpt']});assert.match(x.last(),/尚未绑定/);
 });
 
+
+
+test('local report: shorthand scope, full-width numbers and quota changes without an LLM',async t=>{
+ const h=start(t,{analyst:async()=>{throw Error('not expected')}});
+ for(const [input,expect,tools] of [['七批 30',/146 条[\s\S]*80 条[\s\S]*73 条/,1],['复验 ５０％',/121 条[\s\S]*62 条[\s\S]*56 条/,1],['首轮 20 30',/多看 25 条[\s\S]*#59156/,2],['全部 50 30',/少看 102 条/,1],['四批 0',/复核 0 条/,1],['设备',/少了 27 次误报/,1],['日志',/29 条调用记录/,1]]){
+  const r=await h.complete('查表 '+input),p=JSON.parse(r.plan);
+  assert.equal(r.state,'completed',input);assert.equal(p.calls,0);assert.equal(p.tools.length,tools);assert.match(p.result,expect)
+ }
+});
+test('local report: do not execute a malformed request or accept a different tool event',()=>{
+ for(const q of ['三批 32','七批 1000','30.5','-2','设备 20','30 20 10','1;2','10%误报','三成','x'])
+  assert.equal(plainRun(q).calls.length,0,q);
+ assert(!verifiedReport('七批 30',null,plainRun('30'),true).verified);
+ assert(!verifiedReport('复验 30 40',null,plainRun('复验 30'),true).verified);
+ assert(!verifiedReport('首轮和复验都看三成工单',null,talk(30)).verified);
+ assert(!verifiedReport('七批５００条工单，看３０％',null,talk(30)).verified);
+});
+test('personal activity stays local, day filter and message deduplication',async t=>{
+ let stamp=1000000000,models=0;const h=start(t,{now:()=>stamp,analyst:async()=>{models++;return talk()}});
+ await h.send('统计');assert.match(h.last(),/没有发起/);
+ await h.complete('分析 查三成工单 私人题目');
+ stamp+=2*86400000;
+ const job=await h.complete('查表 七批 20 30');await h.complete('分析 查三成工单',{owner:'other'});
+ await h.complete('查表 50',{chat:'another'});
+ await h.send('统计 1',{msg:'same'});assert.match(h.last(),/发起 1 项任务/);assert.match(h.last(),/模型请求 0 次，已核对工具结果 2 条/);
+ const n=h.sent.length;await h.send('统计 1',{msg:'same'});assert.equal(h.sent.length,n);
+ await h.send('统计');assert.match(h.last(),/发起 2 项任务/);assert.match(h.last(),/模型请求 1 次，已核对工具结果 3 条/);
+ assert.doesNotMatch(h.last(),/私人题目|500 条|工单/);
+ assert.equal(h.w.latest('one','user').id,job.id);assert.equal(models,2);
+ for(const input of ['31','0','小组','7天','7 1']){await h.send('统计 '+input);assert.match(h.last(),/1 至 30 天/)}
+});
+test('personal activity identifies undelivered replies and does not lose follow-up scope',async t=>{
+ let prior=null;const h=start(t,{analyst:async(_,ctx)=>{prior=ctx;return {calls:[call('review_budget',{percent:50,cohort:'all'})]}}});
+ const job=await h.complete('查表 七批 30',{notify:async(_,p)=>{if(p==='finish')throw Error('down')}});
+ await h.send('统计 30');assert.match(h.last(),/发送失败 1 项/);assert.ok(h.last().includes('详情 '+job.id));
+ await h.send('统计 30',{chat:'new'});assert.doesNotMatch(h.last(),/发送失败/);
+ await h.send('统计 30',{owner:'second'});assert.doesNotMatch(h.last(),/发送失败/);
+ const follow=await h.complete('追问 改为一半呢');assert.equal(follow.state,'completed');
+ assert.equal(prior.args.cohort,'all');assert.match(JSON.parse(follow.plan).result,/110 条/);
+});

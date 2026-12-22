@@ -32,7 +32,7 @@ function render({name,value:v}){
    return [v.kind==='added'?'按分差排序，从 '+v.baseline+'% 提至 '+v.percent+'% 后，新覆盖 '+v.total+' 条错分。':
      subset+'样本中，先看每批分差最小的 '+v.percent+'%，还有 '+v.total+' 条错分未进入复核队列。',
      first?'最常见的方向为'+names[first.actual]+'被分到'+names[first.predicted]+'，共 '+first.errors+' 条。':'',
-     key&&v.total&&v.kind==='missed'?'在队列外，推荐为'+names[key.predicted]+'的 '+key.n+' 条中有 '+key.errors+' 条错分。可以在下一批优先抽查该类。':'',
+     key&&v.total&&v.kind==='missed'?'在队列外，推荐为'+names[key.predicted]+'的 '+key.n+' 条中有 '+key.errors+' 条错分。可用其他批次检验这一比例是否稳定。':'',
      list?'可复查的工单编号　'+list:''].filter(Boolean).join('\n');
  }
  if(name==='pump_check'){
@@ -42,10 +42,21 @@ function render({name,value:v}){
  return ['最初 '+v.tasks+' 次任务共 '+v.steps+' 条调用记录，'+(v.incomplete.length?'有 '+v.incomplete.length+' 个任务数量不符。':'声明数与实记数相符。'),
    '失败 '+v.failures.length+' 步。',...v.failures.map(r=>'“'+r.title+'”的第 '+r.step+' 步，'+r.actor+'，耗时 '+(r.ms/1000).toFixed(3)+' 秒，状态为'+r.state+'。')].join('\n');
 }
+const quickHelp='查表示例　/工作流 查表 七批 30　或　/工作流 查表 首轮 20 30。范围可选首轮、复验、七批，比例用 0 到 100 的整数。也可以查表 设备 或 查表 日志。';
+function directPlan(input){
+ const q=input.trim().normalize('NFKC');
+ if(q==='设备'||q==='日志')return [{name:q==='设备'?'pump_check':'workflow_audit',args:{}}];
+ const match=q.match(/^(?:(首轮(?:四批)?|四批|复验(?:三批)?|七批|全部)\s*)?(100|[1-9]?\d)%?(?:\s+(100|[1-9]?\d)%?)?$/u);
+ if(!match)return [];
+ const [,scope='',x,y]=match;
+ const cohort=scope==='七批'||scope==='全部'?'all':scope.startsWith('复验')?'extra':'first';
+ const args={percent:Number(y??x),...(y?{baseline:Number(x)}:{}),...(scope?{cohort}:{})};
+ const calls=[{name:'review_budget',args}];
+ if(y&&Number(x)<Number(y))calls.push({name:'review_examples',args:{...args,kind:'added'}});
+ return calls;
+}
 export function plainRun(input){
- if(!/^(?:100|[1-9]?[0-9])$/.test(input.trim()))return {calls:[]};
- const args={percent:Number(input.trim())};
- return {calls:[{name:'review_budget',args,value:invoke('review_budget',args)}]};
+ return {calls:directPlan(input).map(({name,args})=>({name,args,value:invoke(name,args)}))};
 }
 const missing='请告诉我每批最多能看百分之几。比较两档时，请写清原比例和目标比例。';
 const choices='我可以比较工单复核顺序、查新增和遗漏的错分、比较液压泵的两档阈值，或核对六次评审的步骤。请补充要查的项目和条件。';
@@ -53,17 +64,22 @@ function needs(text){return {verified:false,text,events:[]}}
 function previousPct(ctx){return ctx?.name?.startsWith('review_')?ctx.args?.percent:undefined}
 export function verifiedReport(question,previous,reply,direct=false){
  const calls=reply?.calls;
- const pcts=direct?[Number(question)]:rates(question);
+ const planned=direct?directPlan(question):null;
+ if(direct&&(!planned.length||!Array.isArray(calls)||!isDeepStrictEqual(planned,calls.map(c=>({name:c.name,args:c.args})))))return needs(quickHelp);
+ const pcts=direct?[planned[0].args.baseline,planned[0].args.percent].filter(Number.isInteger):rates(question);
+ const hasScope=(s)=>s.test(question.normalize("NFKC"));
+ const scopes=[/七批|7\s*批|500\s*条|合并两轮|全部批次/,/复验|后三批|新增三批|243\s*条/,/首轮|原四批|四批|257\s*条/].filter(hasScope);
+ if(!direct&&scopes.length>1)return needs('一次请指定一个范围。可分别查询首轮四批和复验三批，或直接问七批合计。');
  const topic=/工单|复核|分差|分类|分歧|错分|抽查|漏分|错例/.test(question)||previousPct(previous)!==undefined;
- if(!Array.isArray(calls)||!calls.length||calls.length>3)return needs(direct?'用法为 /工作流 查表 30，数字范围为 0 至 100。':topic&&!pcts.length?missing:choices);
+ if(!Array.isArray(calls)||!calls.length||calls.length>3)return needs(direct?quickHelp:topic&&!pcts.length?missing:choices);
  const verified=[];
  for(const call of calls){
    let expected;try{expected=invoke(call.name,call.args)}catch{return needs(choices)}
    if(!isDeepStrictEqual(call.value,expected))return needs('调用结果和本地复算不一致，已停止生成结论。');
    if(call.name.startsWith('review_')){
       const {percent,baseline}=call.args;
-      const group=/七批|7\s*批|500\s*条|合并两轮|全部批次/.test(question)?'all':/复验|后三批|新增三批|243\s*条/.test(question)?'extra':/首轮|原四批|四批|257\s*条/.test(question)?'first':previous?.args?.cohort??'first';
-      if((call.args.cohort??'first')!==group)return needs('需要明确查询范围。请指定首轮四批、复验三批或合计七批。');
+      const group=hasScope(/七批|7\s*批|500\s*条|合并两轮|全部批次/)?'all':hasScope(/复验|后三批|新增三批|243\s*条/)?'extra':hasScope(/首轮|原四批|四批|257\s*条/)?'first':previous?.args?.cohort??'first';
+      if(!direct&&(call.args.cohort??'first')!==group)return needs('需要明确查询范围。请指定首轮四批、复验三批或合计七批。');
       const prior=previousPct(previous);
       if(!direct&&!topic)return needs(choices);
       if(!direct&&!pcts.length&&/\d+\s*(条|个|件)/.test(question)&&!/257\s*条|500\s*条|243\s*条/.test(question))return needs(missing);

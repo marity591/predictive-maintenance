@@ -10,7 +10,7 @@ export const policies = {
   '评测':'给出可复现的对照实验、样本切分、判定标准、错误代价和人工复核方案。'
 };
 export function quickInput(input) {
-  const parts=String(input).trim().split(/(?:^|\s+)草稿\s*[:：]\s*/u);
+  const parts=String(input).trim().split(/(?:^|\s+|(?<=[。！？；，.!?;,]))草稿\s*[:：]\s*/u);
   if(parts.length!==2||!parts.every(s=>s.trim())) return null;
   return {task:parts[0].trim(),draft:parts[1].trim()};
 }
@@ -236,7 +236,7 @@ export function makeWorkflow({file,timeout=185000,now=()=>Date.now(),skipBlocked
     if(analytic&&op!=='查表'&&!analyst)return respond('本机尚未连接分析模型，使用 /工作流 查表 30 可以直接计算。');
     const previous=op==='追问'?priorContext(chat,owner):null;
     if(op==='追问'&&!previous)return respond('近 30 分钟没有可用的分析条件，请先用 /工作流 分析 说明要查的项目和条件。');
-    if(quick&&!quickInput(arg))return respond('用法　/工作流 快审 已知要求 草稿：待检查的方案。两部分都要填写，用一个带冒号的草稿标记分开。');
+    if(quick&&!quickInput(arg))return respond('用法　/工作流 快审 已知要求 草稿：待检查的方案。请在要求后换行或加句号，接着写“草稿：”和内容，只用一次这个标记。');
     if(arg.length>2000)return respond('任务过长，请精简到 2000 字符以内。');
     const missing=(analytic?(op==='联审'?['gpt','gemini']:['gpt']):quick?['gpt']:Object.keys(names)).filter(k=>!available.includes(k));
     if(missing.length)return respond('本群尚未绑定 '+missing.map(k=>names[k]).join('、')+'，未调用模型。');

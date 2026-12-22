@@ -61,3 +61,20 @@ test('八条旧评审按原输入复现快审提示，核对记录，不发新�
   assert.equal(prompts.length,8);
 }));
 
+test('中文标点分开要求和草稿，不需要在句号后另加空格',()=>run(async({w,prompts,submit,last})=>{
+  for(const stop of ['。','！','？','；','，','.', ';', '\n','。 ']){
+    const requirement='导出要保留最终类别'+stop;
+    assert.deepEqual(quickInput(requirement+'草稿：只看当前页'),{task:requirement.trim(),draft:'只看当前页'});
+  }
+  await submit('punctuation',undefined,'/工作流 快审 已知要求：筛选不能影响导出范围，保留每个改判编号的最终类别。草稿：点击导出时，只看当前页。');
+  await w.wait();
+  assert.equal(prompts.length,1);assert.equal(last().state,'waiting');
+  assert.match(prompts[0],/筛选不能影响导出范围/);assert.match(prompts[0],/只看当前页/);
+}));
+test('句内提到草稿不作为分隔符，空字段和多个分隔符仍需澄清',()=>run(async({submit,last,prompts})=>{
+  for(const [k,s] of ['内容里写到我的草稿：不是分隔符','草稿：内容','要求。草稿： ','要求。草稿：A。草稿：B','要求 草稿：A；草稿:B'].entries()){
+    assert.equal(quickInput(s),null);
+    await submit('ambiguous-'+k,undefined,'/工作流 快审 '+s);
+  }
+  assert.equal(prompts.length,0);assert.equal(last(),undefined)
+}));

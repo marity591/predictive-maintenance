@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>飞书多智能体协作 · 分工与验收</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:light}body{font:16px/1.6 "Microsoft YaHei","PingFang SC",sans-serif;color:#143339;margin:0;background:#f3f6f5}
+main{max-width:1130px;margin:auto;padding:30px 42px 22px}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}button:focus-visible,summary:focus-visible{outline:3px solid #e7a640;outline-offset:3px}
+header,nav,.row,.label,.between,.head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{font-size:14px;font-weight:700;color:#37615d} .mark{display:flex;align-items:center;gap:11px}
+.logo{display:inline-block;width:20px;height:20px;background:#086b5b;border-radius:6px 0 6px 0;box-shadow:5px 5px #9bd2b9;margin:0 6px 5px 0}
+h1{font-size:32px;letter-spacing:.6px;line-height:1.32;margin:19px 0 7px}h2,h3,p{margin:0}
+p{color:#435e62}nav{justify-content:start;border-bottom:1px solid #cedbd7;gap:29px;margin:17px 0 21px}nav button{padding:8px 0 10px;border-bottom:3px solid transparent;font-size:16px;font-weight:600;color:#4a6766}
+nav button[aria-pressed=true]{color:#00624e;border-color:#08785d}
+.layout{display:grid;grid-template-columns:1.5fr 1fr;gap:19px}.panel{background:#fff;border:1px solid #dbe5e1;border-radius:14px;padding:20px 23px}h2{font-size:19px}h3{font-size:17px}.muted,footer{font-size:14px;color:#536a6e}
+.label{font-weight:700;border-bottom:1px solid #dfebe7;padding-bottom:13px}
+.row{padding:13px 0;border-bottom:1px solid #e4ebe8;justify-content:start;gap:14px}.row:last-child{border-bottom:0;padding-bottom:0}.row strong{font-size:17px}
+.row p{font-size:15px;margin-top:2px}.row>span{width:51px;flex-shrink:0;padding:3px 0;text-align:center;border-radius:6px;color:#176654;background:#e7f5ee;font-weight:700;font-size:13px}.row>span.test{background:#e7effa;color:#284e7b}
+.row .count{margin-left:auto;display:block;text-align:right;color:#1c665e;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}code{font:14px Consolas,monospace;background:#f3f6f6;padding:2px 6px;border-radius:4px;color:#284c53}
+.bar{height:14px;background:#dceae4;border-radius:5px;margin:5px 0 15px;overflow:hidden}.bar span{display:block;height:100%;background:#0f8065}.bar.alt span{background:#4371a0}
+.chart{margin-top:18px}.between{font-size:15px}.result{margin:18px 0 0;padding:12px 14px;background:#edf7f1;border-radius:8px;font-size:14px}.result strong{display:block;font-size:16px;color:#065949;margin-bottom:3px}
+footer{margin-top:17px}section[hidden]{display:none}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.grid p{font-size:15px;margin-top:6px}.grid h3{color:#0a6654}.grid article{padding:16px 20px}
+.right{color:#136955;font-weight:700}.items{margin:10px 0 0;padding:0;list-style:none}.items li{padding:9px 0;border-top:1px solid #e5edeb;font-size:15px}.items li b{display:inline-block;margin-right:13px;color:#056f58}
+
+details{margin-top:16px;padding:12px 20px;background:white;border-radius:11px;border:1px solid #dee8e4}summary{cursor:pointer;font-weight:700}details p{font-size:14px;overflow-wrap:anywhere;margin:10px 0}details b{color:#11634f}
+@media(max-width:850px){.layout,.grid{grid-template-columns:1fr}main{padding:20px}nav{gap:19px}.row p{line-height:1.6}.panel{padding:18px}}
+@media(max-width:620px){.wide{display:none}main{padding:18px 14px}header{font-size:12px}h1{font-size:clamp(20px,6.6vw,25px)}nav{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px}nav button{font-size:15px;padding:7px 0}.row{display:grid;grid-template-columns:1fr auto;gap:4px 9px}.row div{grid-row:2;grid-column:1/-1}.row .count{grid-row:1;grid-column:2}.row p,.result,.items li{font-size:14px}.row strong{font-size:16px}.label{align-items:baseline;flex-wrap:wrap;gap:4px}h2{font-size:17px}code{font-size:13px}header>span:last-child{max-width:120px;text-align:right}}
+</style></head><body><main>
+<header><span class="mark"><span class="logo"></span>飞书多智能体协作助手</span><span><span class="wide">个人项目　/　</span>离线回放</span></header>
+<h1 id="heading">四个智能体怎样交付一个工具</h1><p id="lead">用 8 条模拟记录比较模型响应时间，交付统计表、计算脚本和可筛选的离线网页。</p>
+<nav aria-label="切换演示"><button aria-pressed="true">分工与交接</button><button aria-pressed="false">16 项验收</button><button aria-pressed="false">试用成品</button><button aria-pressed="false">另一例 · 方案简报</button></nav>
+<section>
+<div class="layout">
+<div class="panel"><div class="label"><h2>任务分工</h2><span class="muted">共 33 次工具调用</span></div>
+<div class="row"><span>并行</span><div><strong>DeepSeek</strong>　<code>summary.csv</code><p>读取原始记录，按模型汇总样本数和延迟。</p></div><b class="count">5 次</b></div>
+<div class="row"><span>并行</span><div><strong>Codex</strong>　<code>stats.py</code><p>开发统计函数，自测正常输入和异常值。</p></div><b class="count">8 次</b></div>
+<div class="row"><span>接手</span><div><strong>Gemini</strong>　<code>index.html</code><p>读取前两份文件，制作图表并试用筛选功能。</p></div><b class="count">7 次</b></div>
+<div class="row"><span class="test">复核</span><div><strong>Claude</strong>　独立验收<p>复算两组均值，检查脚本和网页显示是否一致。</p></div><b class="count">13 次</b></div>
+</div>
+<div class="panel"><div class="label"><h2>平均响应时间</h2><span class="muted">毫秒</span></div>
+<div class="chart"><div class="between"><b>Atlas</b><b>250 ms</b></div><div class="bar"><span style="width:62.5%"></span></div>
+<div class="between"><b>Birch</b><b>400 ms</b></div><div class="bar alt"><span style="width:100%"></span></div></div>
+<p class="muted">每组各 4 条模拟数据，用于核对计算结果。</p>
+<div class="result"><strong>16 项检查全部通过</strong><p>检查文件格式和表格字段，运行 6 个 Python 用例，验证页面加载与筛选效果。</p></div></div></div>
+<details><summary>逐轮查看工具调用记录</summary><div id="tools"></div></details>
+</section>
+<section hidden><div class="panel"><div class="label"><h2>逐项核对交付文件</h2><span class="right">16 / 16 通过</span></div>
+<ol class="items" id="list"></ol></div><details><summary>查看网页筛选步骤</summary><div id="webcheck"></div></details></section>
+<section hidden><div id="latency"></div><template id="delivered"><style>
+    :host {display:block;
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --atlas: #2563eb;
+      --birch: #0ea5e9;
+      --bar-track: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .surface {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .filter-status {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .chart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .bar-model {
+      font-weight: 600;
+    }
+
+    .bar-metrics {
+      font-size: 13px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-metrics strong {
+      color: var(--text);
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 18px;
+      background: var(--bar-track);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .bar-fill.atlas {
+      background-color: var(--atlas);
+    }
+
+    .bar-fill.birch {
+      background-color: var(--birch);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th,
+    td {
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f8fafc;
+    }
+
+    th.num,
+    td.num {
+      text-align: right;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .method-box {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #1e3a8a;
+    }
+
+    .method-box p {
+      margin: 0 0 6px;
+    }
+
+    .method-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 480px) {
+      .surface {
+        padding: 12px;
+      }
+
+      .card {
+        padding: 14px;
+      }
+
+      h1 {
+        font-size: 18px;
+      }
+
+      .filter-btn {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 8px 10px;
+      }
+
+      table {
+        font-size: 13px;
+      }
+
+      th,
+      td {
+        padding: 8px 6px;
+      }
+    }
+   @media(max-width:480px){.surface{padding:0}.card{padding:12px}.filter-btn{padding:7px 11px}} </style><div class="surface">
+  <main class="container">
+    <header class="card">
+      <h1>AI 应用延迟离线对比工具</h1>
+      <p class="subtitle">基于本地汇总数据展示各模型调用延迟均值与样本数（单位：毫秒 / ms）</p>
+    </header>
+
+    <section class="card" aria-label="模型筛选">
+      <div class="filter-bar">
+        <div class="filter-group" role="group" aria-label="选择展示模型">
+          <button type="button" id="filter-all" class="filter-btn active" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" id="filter-atlas" class="filter-btn" data-filter="Atlas" aria-pressed="false">Atlas</button>
+          <button type="button" id="filter-birch" class="filter-btn" data-filter="Birch" aria-pressed="false">Birch</button>
+        </div>
+        <div id="active-filter-status" class="filter-status">当前显示：全部（2 个模型）</div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="延迟均值横条图">
+      <h2>模型延迟均值与样本数（横条图）</h2>
+      <div id="chart-list" class="chart-list"></div>
+    </section>
+
+    <section class="card" aria-label="延迟统计数据表">
+      <h2>延迟统计数据表（单位：毫秒 ms）</h2>
+      <div class="table-wrap">
+        <table id="stats-table">
+          <thead>
+            <tr>
+              <th>模型</th>
+              <th class="num">样本数</th>
+              <th class="num">均值 (ms)</th>
+              <th class="num">最小值 (ms)</th>
+              <th class="num">最大值 (ms)</th>
+            </tr>
+          </thead>
+          <tbody id="summary-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="method-box" aria-label="统计方法与单位说明">
+      <p><strong>计量单位说明：</strong>本页面所有延迟数值（均值、最小值、最大值）的单位均为<strong>毫秒（ms）</strong>。</p>
+      <p><strong>统计方法说明：</strong>按模型（model）分组对调用延迟（非负有限实数）统计样本数，计算算术平均值并保留两位小数（round 四舍五入），同时记录每组的最小值与最大值。</p>
+    </section>
+  </main>
+
+  </div></template></section>
+<section hidden><div class="panel"><div class="label"><h2>摄影社器材借还登记</h2><span class="right">GPT 整理　/　Claude 验收</span></div><p style="margin-top:12px">采用单个离线网页。可借数量为零时禁用借出，全部归还后禁用归还。把库存保存在当前浏览器，刷新后保留余量。</p><p style="margin-top:8px">这套方案适合一台设备值班登记。多人需要同时在手机上操作时，还要解决库存同步问题。</p></div>
+<div id="ideas" class="grid"></div></section>
+<footer id="note">本机实跑记录。分工由发起人指定，工具调用次数包括文件读写和自测。切换页面不会请求模型服务。</footer>
+</main><script>
+const data={"latency":{"description":"本机真实模型演练，输入为 8 行模拟延迟数据。发起时已明确分工。","calls":[{"agent":"DeepSeek","tools":["project_read","project_read","table_summary","write","draft_read"]},{"agent":"Codex","tools":["project_read","project_save","project_test","project_test","project_test","project_test","project_test","project_test"]},{"agent":"Gemini","tools":["read_file","read_file","read_file","write_file","read_file","project_test","project_test"]},{"agent":"Claude","tools":["Read","Read","number_summary","Write"]},{"agent":"Claude","tools":["Read","Read","Write"]},{"agent":"Claude","tools":["Read","Read","Read","number_summary","number_summary","Write"]}],"totals":{"DeepSeek":5,"Codex":8,"Gemini":7,"Claude":13},"checks":[{"file":"summary.csv","kind":"内容与格式","ok":true},{"file":"stats.py","kind":"内容与格式","ok":true},{"file":"index.html","kind":"内容与格式","ok":true},{"file":"summary.csv","kind":"包含列","expected":"model","actual":"model、count、mean_ms、min_ms、max_ms","ok":true},{"file":"summary.csv","kind":"包含列","expected":"count","actual":"model、count、mean_ms、min_ms、max_ms","ok":true},{"file":"summary.csv","kind":"包含列","expected":"mean_ms","actual":"model、count、mean_ms、min_ms、max_ms","ok":true},{"file":"summary.csv","kind":"包含列","expected":"min_ms","actual":"model、count、mean_ms、min_ms、max_ms","ok":true},{"file":"summary.csv","kind":"包含列","expected":"max_ms","actual":"model、count、mean_ms、min_ms、max_ms","ok":true},{"file":"stats.py","kind":"Python 实跑","inputs":"[[0, 2, 2]]","expected":"[3, 1.33, 0, 2]","actual":"[3, 1.33, 0, 2]","ok":true},{"file":"stats.py","kind":"Python 实跑","inputs":"[[2.675]]","expected":"[1, 2.67, 2.675, 2.675]","actual":"[1, 2.67, 2.675, 2.675]","ok":true},{"file":"stats.py","kind":"Python 实跑","inputs":"[[]]","expected":"raises:ValueError","actual":"ValueError: 请提供非空列表","ok":true},{"file":"stats.py","kind":"Python 实跑","inputs":"[\"160,310\"]","expected":"raises:ValueError","actual":"ValueError: 请提供非空列表","ok":true},{"file":"stats.py","kind":"Python 实跑","inputs":"[[true, 1]]","expected":"raises:ValueError","actual":"ValueError: values[0] 必须是非负有限实数，不能是布尔值","ok":true},{"file":"stats.py","kind":"Python 实跑","inputs":"[[3, -1]]","expected":"raises:ValueError","actual":"ValueError: values[1] 必须是非负有限实数，不能是布尔值","ok":true},{"file":"index.html","kind":"页面加载","ok":true},{"file":"index.html","kind":"网页交互","ok":true}],"browserSteps":[{"op":"count","selector":"#summary-tbody tr","expected":"2","actual":"2"},{"op":"count","selector":"#chart-list .bar-item","expected":"2","actual":"2"},{"op":"click","selector":"#filter-atlas","expected":""},{"op":"equals","selector":"#active-filter-status","expected":"当前显示：Atlas（1 个模型）","actual":"当前显示：Atlas（1 个模型）"},{"op":"count","selector":"#summary-tbody tr","expected":"1","actual":"1"},{"op":"count","selector":"#chart-list .bar-item","expected":"1","actual":"1"},{"op":"count","selector":"#summary-tbody tr[data-model=\"Birch\"]","expected":"0","actual":"0"},{"op":"click","selector":"#filter-birch","expected":""},{"op":"equals","selector":"#active-filter-status","expected":"当前显示：Birch（1 个模型）","actual":"当前显示：Birch（1 个模型）"},{"op":"count","selector":"#summary-tbody tr","expected":"1","actual":"1"},{"op":"count","selector":"#chart-list .bar-item","expected":"1","actual":"1"},{"op":"count","selector":"#summary-tbody tr[data-model=\"Atlas\"]","expected":"0","actual":"0"},{"op":"click","selector":"#filter-all","expected":""},{"op":"equals","selector":"#active-filter-status","expected":"当前显示：全部（2 个模型）","actual":"当前显示：全部（2 个模型）"},{"op":"count","selector":"#summary-tbody tr","expected":"2","actual":"2"},{"op":"count","selector":"#chart-list .bar-item","expected":"2","actual":"2"},{"op":"mobile","actual":"无横向溢出"}]},"rental":{"description":"独立案例，器材借还网页的方案讨论。","editor":"GPT","reviewer":"Claude","selection":"采用本地存储保存可借数量，借空或还满时禁用对应按钮。读取时校验数据，避免异常数值影响登记。记录仅保存在当前浏览器，不跨设备同步。","proposals":[{"who":"GPT","approach":"单个HTML内置手机适配中文界面，借还逐件更新并限制上下界，本地保存余量，重置恢复相机2台、三脚架3个。","target":"Claude","comment":"建议借完两台相机后刷新，确认借出按钮仍禁用，归还一台后可再次借出。"},{"who":"Claude","approach":"单个HTML内嵌样式和脚本，用localStorage保存两种器材的可借数，借还按钮到边界时禁用，重置后恢复2台相机、3个三脚架。","target":"DeepSeek","comment":"存已借出数可行，但读取 localStorage 时需校验：非数字或超出 0 到总数时，回退为 0 或截到边界，防止数据损坏后显示负数。"},{"who":"Gemini","approach":"单文件做自适应卡片，借还按钮读写本地存储并卡死库存边界，可一键重置。免后端能离线用且兼顾手机，取舍是不跨设备同步。","target":"DeepSeek","comment":"记录已借数方便日后增减总库存，但读取本地数据时要校验并兜底范围，且重置按钮宜加二次确认。"},{"who":"DeepSeek","approach":"用 localStorage 保存每类器材已借出数，实时显示库存减已借出数；借还时确认不超范围，重置恢复初始值。","target":"Claude","comment":"读取 localStorage 后先解析，并限制在 0 到库存之间；数据损坏或存储不可用时退回内存，避免按钮被错误禁用。"}]}};
+const $=s=>document.getElementById(s);
+function add(parent,tag,txt){const x=document.createElement(tag);x.textContent=txt;parent.append(x);return x}
+data.latency.calls.forEach((c,i)=>{let p=add($('tools'),'p','');add(p,'b',c.agent+'　'+c.tools.length+' 次　');p.append(c.tools.join(' → '))});
+const notes=['统计表包含两行结果和五列数据','统计函数语法检查','网页文件可读','模型名称列 model','样本数列 count','平均延迟列 mean_ms','最小延迟列 min_ms','最大延迟列 max_ms','输入 [0, 2, 2]，平均值为 1.33','输入 [2.675]，按 Python round 得到 2.67','拒绝空列表','拒绝字符串输入','拒绝布尔值','拒绝负数','离线打开网页，手机宽度下无横向溢出','从全部切到 Atlas、Birch 再返回，图表和表格同步更新'];
+data.latency.checks.forEach((r,i)=>{const li=add($('list'),'li','');add(li,'b',String(i+1).padStart(2,'0')+'　'+(r.ok?'通过':'未通过'));add(li,'code',r.file);li.append('　'+notes[i])});
+data.latency.browserSteps.forEach(b=>{add($('webcheck'),'p',({click:'点击',equals:'显示',mobile:'手机预览',count:'匹配数量'})[b.op]+'　'+(b.selector||'')+'　'+(b.actual||''))});
+data.rental.proposals.forEach(b=>{const x=add($('ideas'),'article','');x.className='panel';add(x,'h3',b.who+' 的提案');add(x,'p',b.approach);let p=add(x,'p','');add(p,'b','给 '+b.target+' 的建议　');p.append(b.comment)});
+const part=$('latency').attachShadow({mode:'open'});part.append($('delivered').content.cloneNode(true));
+
+    (function () {
+      var SUMMARY_DATA = [
+        { model: "Atlas", count: 4, mean_ms: 250.00, mean_text: "250.00", min_ms: 160, max_ms: 310 },
+        { model: "Birch", count: 4, mean_ms: 400.00, mean_text: "400.00", min_ms: 345, max_ms: 445 }
+      ];
+
+      var MAX_MEAN = 400.00;
+      var currentFilter = "all";
+
+      var buttons = part.querySelectorAll(".filter-btn");
+      var chartList = part.getElementById("chart-list");
+      var tbody = part.getElementById("summary-tbody");
+      var statusEl = part.getElementById("active-filter-status");
+
+      function getFilteredRows(filterValue) {
+        if (filterValue === "all") {
+          return SUMMARY_DATA.slice();
+        }
+        return SUMMARY_DATA.filter(function (row) {
+          return row.model === filterValue;
+        });
+      }
+
+      function renderChart(rows) {
+        chartList.innerHTML = "";
+        rows.forEach(function (row) {
+          var percent = MAX_MEAN > 0 ? (row.mean_ms / MAX_MEAN) * 100 : 0;
+
+          var item = document.createElement("div");
+          item.className = "bar-item";
+          item.setAttribute("data-model", row.model);
+
+          var header = document.createElement("div");
+          header.className = "bar-header";
+
+          var modelSpan = document.createElement("span");
+          modelSpan.className = "bar-model";
+          modelSpan.textContent = row.model;
+
+          var metricSpan = document.createElement("span");
+          metricSpan.className = "bar-metrics";
+          metricSpan.innerHTML = "均值 <strong>" + row.mean_text + " ms</strong> · 样本数 <strong>" + row.count + "</strong>";
+
+          header.appendChild(modelSpan);
+          header.appendChild(metricSpan);
+
+          var track = document.createElement("div");
+          track.className = "bar-track";
+
+          var fill = document.createElement("div");
+          fill.className = "bar-fill " + row.model.toLowerCase();
+          fill.style.width = percent.toFixed(2) + "%";
+          fill.setAttribute("role", "img");
+          fill.setAttribute("aria-label", row.model + " 平均延迟 " + row.mean_text + " 毫秒，样本数 " + row.count);
+
+          track.appendChild(fill);
+          item.appendChild(header);
+          item.appendChild(track);
+          chartList.appendChild(item);
+        });
+      }
+
+      function renderTable(rows) {
+        tbody.innerHTML = "";
+        rows.forEach(function (row) {
+          var tr = document.createElement("tr");
+          tr.setAttribute("data-model", row.model);
+
+          var tdModel = document.createElement("td");
+          tdModel.textContent = row.model;
+
+          var tdCount = document.createElement("td");
+          tdCount.className = "num";
+          tdCount.textContent = String(row.count);
+
+          var tdMean = document.createElement("td");
+          tdMean.className = "num";
+          tdMean.textContent = row.mean_text;
+
+          var tdMin = document.createElement("td");
+          tdMin.className = "num";
+          tdMin.textContent = String(row.min_ms);
+
+          var tdMax = document.createElement("td");
+          tdMax.className = "num";
+          tdMax.textContent = String(row.max_ms);
+
+          tr.appendChild(tdModel);
+          tr.appendChild(tdCount);
+          tr.appendChild(tdMean);
+          tr.appendChild(tdMin);
+          tr.appendChild(tdMax);
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderAll(filterValue) {
+        currentFilter = filterValue;
+        var rows = getFilteredRows(filterValue);
+
+        buttons.forEach(function (btn) {
+          var isActive = btn.getAttribute("data-filter") === filterValue;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+        });
+
+        var label = filterValue === "all" ? "全部" : filterValue;
+        statusEl.textContent = "当前显示：" + label + "（" + rows.length + " 个模型）";
+
+        renderChart(rows);
+        renderTable(rows);
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          renderAll(btn.getAttribute("data-filter"));
+        });
+      });
+
+      renderAll(currentFilter);
+    })();
+  
+const head=$('heading').textContent,lead=$('lead').textContent,note=$('note').textContent;
+const btns=[...document.querySelectorAll('nav button')],panes=[...document.querySelectorAll('section')];
+btns.forEach((b,i)=>b.onclick=()=>{btns.forEach((x,j)=>{x.setAttribute('aria-pressed',String(i===j));panes[j].hidden=i!==j});$('heading').textContent=i===3?'四份提案如何汇成一份简报':head;$('lead').textContent=i===3?'另一项本机演练。四个模型先独立提案，再互相评议，发起人看过简报后决定是否执行。':lead;$('note').textContent=i===3?'提案与互评摘自器材借还项目的实际讨论，与响应时间对比工具分别运行。':note;
+});
+</script></body></html>

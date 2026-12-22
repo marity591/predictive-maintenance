@@ -1,0 +1,3 @@
+model,count,mean_ms,min_ms,max_ms
+Atlas,4,250.00,160,310
+Birch,4,400.00,345,445

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 应用延迟离线对比工具</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --atlas: #2563eb;
+      --birch: #0ea5e9;
+      --bar-track: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .filter-status {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .chart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .bar-model {
+      font-weight: 600;
+    }
+
+    .bar-metrics {
+      font-size: 13px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-metrics strong {
+      color: var(--text);
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 18px;
+      background: var(--bar-track);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .bar-fill.atlas {
+      background-color: var(--atlas);
+    }
+
+    .bar-fill.birch {
+      background-color: var(--birch);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th,
+    td {
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f8fafc;
+    }
+
+    th.num,
+    td.num {
+      text-align: right;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .method-box {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #1e3a8a;
+    }
+
+    .method-box p {
+      margin: 0 0 6px;
+    }
+
+    .method-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 12px;
+      }
+
+      .card {
+        padding: 14px;
+      }
+
+      h1 {
+        font-size: 18px;
+      }
+
+      .filter-btn {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 8px 10px;
+      }
+
+      table {
+        font-size: 13px;
+      }
+
+      th,
+      td {
+        padding: 8px 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="card">
+      <h1>AI 应用延迟离线对比工具</h1>
+      <p class="subtitle">基于本地汇总数据展示各模型调用延迟均值与样本数（单位：毫秒 / ms）</p>
+    </header>
+
+    <section class="card" aria-label="模型筛选">
+      <div class="filter-bar">
+        <div class="filter-group" role="group" aria-label="选择展示模型">
+          <button type="button" id="filter-all" class="filter-btn active" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" id="filter-atlas" class="filter-btn" data-filter="Atlas" aria-pressed="false">Atlas</button>
+          <button type="button" id="filter-birch" class="filter-btn" data-filter="Birch" aria-pressed="false">Birch</button>
+        </div>
+        <div id="active-filter-status" class="filter-status">当前显示：全部（2 个模型）</div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="延迟均值横条图">
+      <h2>模型延迟均值与样本数（横条图）</h2>
+      <div id="chart-list" class="chart-list"></div>
+    </section>
+
+    <section class="card" aria-label="延迟统计数据表">
+      <h2>延迟统计数据表（单位：毫秒 ms）</h2>
+      <div class="table-wrap">
+        <table id="stats-table">
+          <thead>
+            <tr>
+              <th>模型</th>
+              <th class="num">样本数</th>
+              <th class="num">均值 (ms)</th>
+              <th class="num">最小值 (ms)</th>
+              <th class="num">最大值 (ms)</th>
+            </tr>
+          </thead>
+          <tbody id="summary-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="method-box" aria-label="统计方法与单位说明">
+      <p><strong>计量单位说明：</strong>本页面所有延迟数值（均值、最小值、最大值）的单位均为<strong>毫秒（ms）</strong>。</p>
+      <p><strong>统计方法说明：</strong>按模型（model）分组对调用延迟（非负有限实数）统计样本数，计算算术平均值并保留两位小数（round 四舍五入），同时记录每组的最小值与最大值。</p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var SUMMARY_DATA = [
+        { model: "Atlas", count: 4, mean_ms: 250.00, mean_text: "250.00", min_ms: 160, max_ms: 310 },
+        { model: "Birch", count: 4, mean_ms: 400.00, mean_text: "400.00", min_ms: 345, max_ms: 445 }
+      ];
+
+      var MAX_MEAN = 400.00;
+      var currentFilter = "all";
+
+      var buttons = document.querySelectorAll(".filter-btn");
+      var chartList = document.getElementById("chart-list");
+      var tbody = document.getElementById("summary-tbody");
+      var statusEl = document.getElementById("active-filter-status");
+
+      function getFilteredRows(filterValue) {
+        if (filterValue === "all") {
+          return SUMMARY_DATA.slice();
+        }
+        return SUMMARY_DATA.filter(function (row) {
+          return row.model === filterValue;
+        });
+      }
+
+      function renderChart(rows) {
+        chartList.innerHTML = "";
+        rows.forEach(function (row) {
+          var percent = MAX_MEAN > 0 ? (row.mean_ms / MAX_MEAN) * 100 : 0;
+
+          var item = document.createElement("div");
+          item.className = "bar-item";
+          item.setAttribute("data-model", row.model);
+
+          var header = document.createElement("div");
+          header.className = "bar-header";
+
+          var modelSpan = document.createElement("span");
+          modelSpan.className = "bar-model";
+          modelSpan.textContent = row.model;
+
+          var metricSpan = document.createElement("span");
+          metricSpan.className = "bar-metrics";
+          metricSpan.innerHTML = "均值 <strong>" + row.mean_text + " ms</strong> · 样本数 <strong>" + row.count + "</strong>";
+
+          header.appendChild(modelSpan);
+          header.appendChild(metricSpan);
+
+          var track = document.createElement("div");
+          track.className = "bar-track";
+
+          var fill = document.createElement("div");
+          fill.className = "bar-fill " + row.model.toLowerCase();
+          fill.style.width = percent.toFixed(2) + "%";
+          fill.setAttribute("role", "img");
+          fill.setAttribute("aria-label", row.model + " 平均延迟 " + row.mean_text + " 毫秒，样本数 " + row.count);
+
+          track.appendChild(fill);
+          item.appendChild(header);
+          item.appendChild(track);
+          chartList.appendChild(item);
+        });
+      }
+
+      function renderTable(rows) {
+        tbody.innerHTML = "";
+        rows.forEach(function (row) {
+          var tr = document.createElement("tr");
+          tr.setAttribute("data-model", row.model);
+
+          var tdModel = document.createElement("td");
+          tdModel.textContent = row.model;
+
+          var tdCount = document.createElement("td");
+          tdCount.className = "num";
+          tdCount.textContent = String(row.count);
+
+          var tdMean = document.createElement("td");
+          tdMean.className = "num";
+          tdMean.textContent = row.mean_text;
+
+          var tdMin = document.createElement("td");
+          tdMin.className = "num";
+          tdMin.textContent = String(row.min_ms);
+
+          var tdMax = document.createElement("td");
+          tdMax.className = "num";
+          tdMax.textContent = String(row.max_ms);
+
+          tr.appendChild(tdModel);
+          tr.appendChild(tdCount);
+          tr.appendChild(tdMean);
+          tr.appendChild(tdMin);
+          tr.appendChild(tdMax);
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderAll(filterValue) {
+        currentFilter = filterValue;
+        var rows = getFilteredRows(filterValue);
+
+        buttons.forEach(function (btn) {
+          var isActive = btn.getAttribute("data-filter") === filterValue;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+        });
+
+        var label = filterValue === "all" ? "全部" : filterValue;
+        statusEl.textContent = "当前显示：" + label + "（" + rows.length + " 个模型）";
+
+        renderChart(rows);
+        renderTable(rows);
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          renderAll(btn.getAttribute("data-filter"));
+        });
+      });
+
+      renderAll(currentFilter);
+    })();
+  </script>
+</body>
+</html>

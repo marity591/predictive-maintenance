@@ -1,0 +1,317 @@
+{
+  "latency": {
+    "description": "本机真实模型演练，输入为 8 行模拟延迟数据。发起时已明确分工。",
+    "calls": [
+      {
+        "agent": "DeepSeek",
+        "tools": [
+          "project_read",
+          "project_read",
+          "table_summary",
+          "write",
+          "draft_read"
+        ]
+      },
+      {
+        "agent": "Codex",
+        "tools": [
+          "project_read",
+          "project_save",
+          "project_test",
+          "project_test",
+          "project_test",
+          "project_test",
+          "project_test",
+          "project_test"
+        ]
+      },
+      {
+        "agent": "Gemini",
+        "tools": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "write_file",
+          "read_file",
+          "project_test",
+          "project_test"
+        ]
+      },
+      {
+        "agent": "Claude",
+        "tools": [
+          "Read",
+          "Read",
+          "number_summary",
+          "Write"
+        ]
+      },
+      {
+        "agent": "Claude",
+        "tools": [
+          "Read",
+          "Read",
+          "Write"
+        ]
+      },
+      {
+        "agent": "Claude",
+        "tools": [
+          "Read",
+          "Read",
+          "Read",
+          "number_summary",
+          "number_summary",
+          "Write"
+        ]
+      }
+    ],
+    "totals": {
+      "DeepSeek": 5,
+      "Codex": 8,
+      "Gemini": 7,
+      "Claude": 13
+    },
+    "checks": [
+      {
+        "file": "summary.csv",
+        "kind": "内容与格式",
+        "ok": true
+      },
+      {
+        "file": "stats.py",
+        "kind": "内容与格式",
+        "ok": true
+      },
+      {
+        "file": "index.html",
+        "kind": "内容与格式",
+        "ok": true
+      },
+      {
+        "file": "summary.csv",
+        "kind": "包含列",
+        "expected": "model",
+        "actual": "model、count、mean_ms、min_ms、max_ms",
+        "ok": true
+      },
+      {
+        "file": "summary.csv",
+        "kind": "包含列",
+        "expected": "count",
+        "actual": "model、count、mean_ms、min_ms、max_ms",
+        "ok": true
+      },
+      {
+        "file": "summary.csv",
+        "kind": "包含列",
+        "expected": "mean_ms",
+        "actual": "model、count、mean_ms、min_ms、max_ms",
+        "ok": true
+      },
+      {
+        "file": "summary.csv",
+        "kind": "包含列",
+        "expected": "min_ms",
+        "actual": "model、count、mean_ms、min_ms、max_ms",
+        "ok": true
+      },
+      {
+        "file": "summary.csv",
+        "kind": "包含列",
+        "expected": "max_ms",
+        "actual": "model、count、mean_ms、min_ms、max_ms",
+        "ok": true
+      },
+      {
+        "file": "stats.py",
+        "kind": "Python 实跑",
+        "inputs": "[[0, 2, 2]]",
+        "expected": "[3, 1.33, 0, 2]",
+        "actual": "[3, 1.33, 0, 2]",
+        "ok": true
+      },
+      {
+        "file": "stats.py",
+        "kind": "Python 实跑",
+        "inputs": "[[2.675]]",
+        "expected": "[1, 2.67, 2.675, 2.675]",
+        "actual": "[1, 2.67, 2.675, 2.675]",
+        "ok": true
+      },
+      {
+        "file": "stats.py",
+        "kind": "Python 实跑",
+        "inputs": "[[]]",
+        "expected": "raises:ValueError",
+        "actual": "ValueError: 请提供非空列表",
+        "ok": true
+      },
+      {
+        "file": "stats.py",
+        "kind": "Python 实跑",
+        "inputs": "[\"160,310\"]",
+        "expected": "raises:ValueError",
+        "actual": "ValueError: 请提供非空列表",
+        "ok": true
+      },
+      {
+        "file": "stats.py",
+        "kind": "Python 实跑",
+        "inputs": "[[true, 1]]",
+        "expected": "raises:ValueError",
+        "actual": "ValueError: values[0] 必须是非负有限实数，不能是布尔值",
+        "ok": true
+      },
+      {
+        "file": "stats.py",
+        "kind": "Python 实跑",
+        "inputs": "[[3, -1]]",
+        "expected": "raises:ValueError",
+        "actual": "ValueError: values[1] 必须是非负有限实数，不能是布尔值",
+        "ok": true
+      },
+      {
+        "file": "index.html",
+        "kind": "页面加载",
+        "ok": true
+      },
+      {
+        "file": "index.html",
+        "kind": "网页交互",
+        "ok": true
+      }
+    ],
+    "browserSteps": [
+      {
+        "op": "count",
+        "selector": "#summary-tbody tr",
+        "expected": "2",
+        "actual": "2"
+      },
+      {
+        "op": "count",
+        "selector": "#chart-list .bar-item",
+        "expected": "2",
+        "actual": "2"
+      },
+      {
+        "op": "click",
+        "selector": "#filter-atlas",
+        "expected": ""
+      },
+      {
+        "op": "equals",
+        "selector": "#active-filter-status",
+        "expected": "当前显示：Atlas（1 个模型）",
+        "actual": "当前显示：Atlas（1 个模型）"
+      },
+      {
+        "op": "count",
+        "selector": "#summary-tbody tr",
+        "expected": "1",
+        "actual": "1"
+      },
+      {
+        "op": "count",
+        "selector": "#chart-list .bar-item",
+        "expected": "1",
+        "actual": "1"
+      },
+      {
+        "op": "count",
+        "selector": "#summary-tbody tr[data-model=\"Birch\"]",
+        "expected": "0",
+        "actual": "0"
+      },
+      {
+        "op": "click",
+        "selector": "#filter-birch",
+        "expected": ""
+      },
+      {
+        "op": "equals",
+        "selector": "#active-filter-status",
+        "expected": "当前显示：Birch（1 个模型）",
+        "actual": "当前显示：Birch（1 个模型）"
+      },
+      {
+        "op": "count",
+        "selector": "#summary-tbody tr",
+        "expected": "1",
+        "actual": "1"
+      },
+      {
+        "op": "count",
+        "selector": "#chart-list .bar-item",
+        "expected": "1",
+        "actual": "1"
+      },
+      {
+        "op": "count",
+        "selector": "#summary-tbody tr[data-model=\"Atlas\"]",
+        "expected": "0",
+        "actual": "0"
+      },
+      {
+        "op": "click",
+        "selector": "#filter-all",
+        "expected": ""
+      },
+      {
+        "op": "equals",
+        "selector": "#active-filter-status",
+        "expected": "当前显示：全部（2 个模型）",
+        "actual": "当前显示：全部（2 个模型）"
+      },
+      {
+        "op": "count",
+        "selector": "#summary-tbody tr",
+        "expected": "2",
+        "actual": "2"
+      },
+      {
+        "op": "count",
+        "selector": "#chart-list .bar-item",
+        "expected": "2",
+        "actual": "2"
+      },
+      {
+        "op": "mobile",
+        "actual": "无横向溢出"
+      }
+    ]
+  },
+  "rental": {
+    "description": "独立案例，器材借还网页的方案讨论。",
+    "editor": "GPT",
+    "reviewer": "Claude",
+    "selection": "采用本地存储保存可借数量，借空或还满时禁用对应按钮。读取时校验数据，避免异常数值影响登记。记录仅保存在当前浏览器，不跨设备同步。",
+    "proposals": [
+      {
+        "who": "GPT",
+        "approach": "单个HTML内置手机适配中文界面，借还逐件更新并限制上下界，本地保存余量，重置恢复相机2台、三脚架3个。",
+        "target": "Claude",
+        "comment": "建议借完两台相机后刷新，确认借出按钮仍禁用，归还一台后可再次借出。"
+      },
+      {
+        "who": "Claude",
+        "approach": "单个HTML内嵌样式和脚本，用localStorage保存两种器材的可借数，借还按钮到边界时禁用，重置后恢复2台相机、3个三脚架。",
+        "target": "DeepSeek",
+        "comment": "存已借出数可行，但读取 localStorage 时需校验：非数字或超出 0 到总数时，回退为 0 或截到边界，防止数据损坏后显示负数。"
+      },
+      {
+        "who": "Gemini",
+        "approach": "单文件做自适应卡片，借还按钮读写本地存储并卡死库存边界，可一键重置。免后端能离线用且兼顾手机，取舍是不跨设备同步。",
+        "target": "DeepSeek",
+        "comment": "记录已借数方便日后增减总库存，但读取本地数据时要校验并兜底范围，且重置按钮宜加二次确认。"
+      },
+      {
+        "who": "DeepSeek",
+        "approach": "用 localStorage 保存每类器材已借出数，实时显示库存减已借出数；借还时确认不超范围，重置恢复初始值。",
+        "target": "Claude",
+        "comment": "读取 localStorage 后先解析，并限制在 0 到库存之间；数据损坏或存储不可用时退回内存，避免按钮被错误禁用。"
+      }
+    ]
+  }
+}
